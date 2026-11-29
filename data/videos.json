@@ -1,7 +1,13 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-11-28T20:42:34.918Z",
+ "maj": "2026-11-29T18:03:42.768Z",
  "videos": [
+  {
+   "id": "9PRCxWSnqe0",
+   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE 🎄 MARCHÉ DE NOËL : UNE INAUGURATION RYTHMÉE ET LUMINEUSE",
+   "date": "2026-11-29T13:27:21+00:00",
+   "court": true
+  },
   {
    "id": "gaE3JuxBV4g",
    "titre": "Saint-Memmie était à l'honneur avec l'inauguration de son nouveau stade de cyclo-cross.",
@@ -72,11 +78,6 @@
    "titre": "🇫🇷 Saint-Martin-sur-le-Pré 🔴 TOTALENERGIES : LA GRÈVE RECONDUITE APRÈS DES NÉGOCIATIONS SANS ACCORD",
    "date": "2026-10-09T06:56:09+00:00",
    "court": true
-  },
-  {
-   "id": "LHzhsK9NW_M",
-   "titre": "🇫🇷 MARNE | AGRICULTURE🌾 Agriculture : Jonathan Bouton témoigne sur les difficultés du secteur",
-   "date": "2026-10-07T14:15:40+00:00"
   }
  ]
 }
