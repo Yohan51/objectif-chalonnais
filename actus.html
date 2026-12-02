@@ -240,13 +240,13 @@
       ? `<div class="vignette"><img src="${A.esc(src)}" alt="${A.esc(alt)}" loading="lazy" decoding="async"></div>`
       : `<div class="vignette"><div class="vide"><img src="icons/icon-192.png" alt=""></div></div>`;
   }
-  function meta(a){
-    return `<div class="meta"><span class="tag">${A.esc(A.RUBRIQUES[a.categorie] || 'Actualité')}</span><span>${A.dateLongue(a.publie_le)}</span></div>`;
+  function meta(a, lecture){
+    return `<div class="meta"><span class="tag">${A.esc(A.RUBRIQUES[a.categorie] || 'Actualité')}</span><span>${A.dateLongue(a.publie_le)}</span>${lecture && a.minutes_lecture ? `<span>⏱ ${a.minutes_lecture} min</span>` : ''}</div>`;
   }
   function carte(a){
     return `<a class="carte" href="a/${encodeURIComponent(a.slug)}.html" data-slug="${A.esc(a.slug)}">
       ${vignette(a.miniature, a.titre)}
-      ${meta(a)}
+      ${meta(a, true)}
       <h3>${A.esc(a.titre)}</h3>
       ${a.chapo ? `<p>${A.esc(a.chapo)}</p>` : ''}
     </a>`;
@@ -255,7 +255,7 @@
     return `<a class="une" href="a/${encodeURIComponent(a.slug)}.html" data-slug="${A.esc(a.slug)}">
       ${vignette(a.miniature, a.titre)}
       <div>
-        ${meta(a)}
+        ${meta(a, true)}
         <h2>${A.esc(a.titre)}</h2>
         ${a.chapo ? `<p>${A.esc(a.chapo)}</p>` : ''}
         <span class="btn btn-main">Lire l'article →</span>
@@ -405,7 +405,6 @@
 <script src="app.js"></script>
 <script src="push.js"></script>
 <script src="chat.js"></script>
-<script src="temps-lecture.js"></script>
 <script src="vues.js"></script>
 <script src="ecoute.js"></script>
 <script src="bandeau.js"></script>

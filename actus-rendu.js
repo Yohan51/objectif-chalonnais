@@ -91,7 +91,7 @@
     RUBRIQUES, esc, rendreContenu, dateLongue, youtubeId, libelleLien, slugifier,
     // Liste publique (sans le texte ni la grande photo)
     async liste({ categorie = '', limite = 12, decalage = 0 } = {}){
-      let q = `actus?select=id,slug,titre,chapo,categorie,auteur,miniature,publie_le&order=publie_le.desc&limit=${limite}&offset=${decalage}`;
+      let q = `actus?select=id,slug,titre,chapo,categorie,auteur,miniature,publie_le,minutes_lecture&order=publie_le.desc&limit=${limite}&offset=${decalage}`;
       if(categorie && RUBRIQUES[categorie]) q += `&categorie=eq.${categorie}`;
       return lire(q);
     },

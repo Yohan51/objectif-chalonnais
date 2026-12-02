@@ -746,7 +746,7 @@
     document.getElementById('actus-grille').innerHTML = rows.map(a=> `
       <a class="actu" href="actus.html#${encodeURIComponent(a.slug)}">
         ${a.miniature ? `<div class="vign"><img src="${A.esc(a.miniature)}" alt="" loading="lazy"></div>` : `<div class="vign vide"><img src="icons/icon-192.png" alt=""></div>`}
-        <span class="quand">${A.esc(A.RUBRIQUES[a.categorie] || '')} · ${A.dateLongue(a.publie_le)}</span>
+        <span class="quand">${A.esc(A.RUBRIQUES[a.categorie] || '')} · ${A.dateLongue(a.publie_le)}${a.minutes_lecture ? ` · ⏱ ${a.minutes_lecture} min` : ''}</span>
         <h3>${A.esc(a.titre)}</h3>
       </a>`).join('');
     document.getElementById('dernieres-actus').hidden = false;
