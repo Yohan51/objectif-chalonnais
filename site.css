@@ -40,6 +40,12 @@
 .oc-nav-links a:hover{background:#EAF5FB;}
 .oc-nav-links a:focus-visible{outline:2px solid var(--oc-sky-deep);outline-offset:2px;}
 .oc-nav-links a[aria-current="page"]{background:var(--oc-navy);color:var(--oc-paper);}
+/* Bouton mode clair / sombre (ajouté par theme.js) */
+.oc-theme{flex-shrink:0;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;cursor:pointer;border:1.5px solid #DCE6EC;background:#FBFAF6;color:#183140;margin-left:4px;}
+.oc-theme svg{width:18px;height:18px;fill:currentColor;display:block;}
+.oc-theme:hover{border-color:#2E97C7;}
+.oc-theme:focus-visible{outline:2px solid #2E97C7;outline-offset:2px;}
+@media (max-width:500px){.oc-theme{width:30px;height:30px;}.oc-theme svg{width:16px;height:16px;}}
 @media (max-width:560px){
   .oc-nav{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top, 0px));gap:8px;}
   .oc-nav-logo img{height:22px;}
