@@ -206,3 +206,8 @@
 #autres-grille .carte > .meta,#autres-grille .carte > h3,#autres-grille .carte > p{grid-column:2;}
 #autres-grille .carte h3{font-size:16px;margin:3px 0 0;}
 #autres-grille .carte p{font-size:13.5px;-webkit-line-clamp:2;margin:4px 0 0;}
+
+/* ===== Fond de l'appli en blanc (au lieu du bleu très clair) ===== */
+/* Plus prioritaire que le :root de chaque page en mode clair ;
+   le mode sombre (plus spécifique) garde son fond foncé. */
+html:root{--bg:#FFFFFF;}
