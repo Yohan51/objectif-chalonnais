@@ -161,3 +161,20 @@
 .oc-proposer > span:nth-child(2){flex:1;min-width:200px;}
 .oc-proposer-ico{font-size:26px;}
 .oc-proposer-go{font-weight:800;color:var(--sky-deep,#2E97C7);white-space:nowrap;}
+/* ===== ACTUS : photos plus compactes + temps de lecture ===== */
+.temps-lecture{white-space:nowrap;}
+
+#liste .une .vignette{aspect-ratio:16/9 !important;}
+#liste .carte .vignette,
+#autres-grille .carte .vignette{aspect-ratio:16/9 !important;}
+
+/* Sur téléphone (l'appli) : vignette réduite, posée à côté du texte */
+@media (max-width:560px){
+  #liste .carte,
+  #autres-grille .carte{flex-direction:row !important;gap:14px !important;align-items:flex-start;}
+  #liste .carte .vignette,
+  #autres-grille .carte .vignette{flex:0 0 118px;width:118px;aspect-ratio:1/1 !important;border-radius:10px;}
+  #liste .carte h3,#autres-grille .carte h3{font-size:16.5px;}
+  #liste .carte p,#autres-grille .carte p{font-size:14px;-webkit-line-clamp:2;}
+  #liste .une .vignette{aspect-ratio:16/10 !important;}
+}
