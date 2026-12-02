@@ -173,15 +173,15 @@
 #liste .grille{display:block !important;}
 #liste .grille .carte{
   display:grid !important;grid-template-columns:150px minmax(0,1fr);
-  column-gap:16px;row-gap:4px;align-items:start;
+  column-gap:16px;align-items:start;
   padding:18px 0;border-bottom:1px solid var(--line);
 }
-#liste .grille .carte > .vignette{grid-column:1;grid-row:1 / 99;align-self:start;aspect-ratio:4/3 !important;border-radius:10px;}
+#liste .grille .carte > .vignette{grid-column:1;grid-row:1 / span 3;align-self:start;aspect-ratio:4/3 !important;border-radius:10px;}
 #liste .grille .carte > .meta,
 #liste .grille .carte > h3,
 #liste .grille .carte > p{grid-column:2;}
-#liste .grille .carte h3{font-size:19px;}
-#liste .grille .carte p{font-size:14.5px;-webkit-line-clamp:2;}
+#liste .grille .carte h3{font-size:19px;margin:3px 0 0;}
+#liste .grille .carte p{font-size:14.5px;-webkit-line-clamp:2;margin:4px 0 0;}
 
 /* Téléphone (l'appli) : encore plus dense */
 @media (max-width:560px){
@@ -199,10 +199,10 @@
 #autres-grille{display:block !important;}
 #autres-grille .carte{
   display:grid !important;grid-template-columns:110px minmax(0,1fr);
-  column-gap:14px;row-gap:3px;align-items:start;
+  column-gap:14px;align-items:start;
   padding:14px 0;border-bottom:1px solid var(--line);
 }
-#autres-grille .carte > .vignette{grid-column:1;grid-row:1 / 99;align-self:start;aspect-ratio:4/3 !important;border-radius:8px;}
+#autres-grille .carte > .vignette{grid-column:1;grid-row:1 / span 3;align-self:start;aspect-ratio:4/3 !important;border-radius:8px;}
 #autres-grille .carte > .meta,#autres-grille .carte > h3,#autres-grille .carte > p{grid-column:2;}
-#autres-grille .carte h3{font-size:16px;}
-#autres-grille .carte p{font-size:13.5px;-webkit-line-clamp:2;}
+#autres-grille .carte h3{font-size:16px;margin:3px 0 0;}
+#autres-grille .carte p{font-size:13.5px;-webkit-line-clamp:2;margin:4px 0 0;}
