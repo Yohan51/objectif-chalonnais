@@ -468,6 +468,17 @@
     #dernieres-actus .actu h3{font-size:16px;line-height:1.25;}
     #dernieres-actus .actu .quand{font-size:11px;}
   }
+  /* Derniers albums (accueil) : liste verticale comme les actus (au lieu du carrousel) */
+  @media (max-width:760px){
+    #derniers-albums .albums-bande{display:block;overflow:visible;margin-inline:0;padding-inline:0;scroll-snap-type:none;}
+    #derniers-albums .albums-bande::after{display:none;}
+    #derniers-albums .alb{flex:none;display:grid;grid-template-columns:104px minmax(0,1fr);gap:2px 14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);scroll-snap-align:none;}
+    #derniers-albums .alb:first-child{padding-top:0;}
+    #derniers-albums .alb:last-child{border-bottom:none;padding-bottom:0;}
+    #derniers-albums .alb-cover{grid-row:span 2;aspect-ratio:1/1;border-radius:10px;}
+    #derniers-albums .alb h3{font-size:16px;font-weight:700;align-self:end;}
+    #derniers-albums .alb .d{margin-top:0;align-self:start;}
+  }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
