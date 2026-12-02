@@ -1,14 +1,15 @@
 /* ============================================================
    Bandeau défilant (ticker) — L'Objectif Châlonnais
-   - Fait défiler des accroches + les derniers titres d'articles
-     (lus en direct depuis Supabase / OCActus).
-   - Remplit #ticker-move (doublé pour une boucle sans couture),
-     vitesse constante quel que soit le nombre de titres.
-   - Additif : markup #ticker dans index.html + ce script.
+   - Accueil : accroches + derniers titres d'articles (en direct).
+   - Autres pages : accroches seulement si <div id="ticker" data-titres="non">.
+   - Remplit #ticker-move (doublé = boucle sans couture), vitesse constante.
    ============================================================ */
 (function(){
-  var track = document.getElementById('ticker-move');
+  var track  = document.getElementById('ticker-move');
+  var ticker = document.getElementById('ticker');
   if(!track) return;
+  var avecTitres = !ticker || ticker.dataset.titres !== 'non';
+
   var cfg = window.OC_CONFIG || {};
   var BASE = (cfg.supabaseUrl || '').replace(/\/+$/, '');
   var CLE  = cfg.supabaseCle || '';
@@ -31,14 +32,15 @@
       items.push('<span class="it">' + ACCROCHES[2] + '</span>');
     }
     var seq = items.join('');
-    track.innerHTML = seq + seq;                 // doublé = boucle sans couture
+    track.innerHTML = seq + seq;
     requestAnimationFrame(function(){
       var demi = track.scrollWidth / 2;
-      track.style.animationDuration = Math.max(16, Math.round(demi / 70)) + 's';  // ~70 px/s
+      track.style.animationDuration = Math.max(16, Math.round(demi / 70)) + 's';
     });
   }
 
-  construire(null);   // affichage immédiat avec les accroches
+  construire(null);              // accroches tout de suite
+  if(!avecTitres) return;        // pages "accroches seulement" : on s'arrête là
 
   function derniersTitres(){
     if(window.OCActus && OCActus.configure) return OCActus.liste({ limite: 6 }).catch(function(){ return null; });

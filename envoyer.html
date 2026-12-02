@@ -93,6 +93,13 @@
   </div>
 </nav>
 
+<!-- Bandeau défilant (accroches) -->
+<div class="ticker" id="ticker" data-titres="non" aria-label="L'Objectif Châlonnais">
+  <div class="ticker-label">L'Objectif</div>
+  <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
+</div>
+
+
 <main>
   <div>
     <p class="eyebrow">Réservé à l'équipe</p>
@@ -294,5 +301,6 @@
   $('btn-confirm').addEventListener('click', ()=> envoyer());
 })();
 </script>
+<script src="bandeau.js"></script>
 </body>
 </html>

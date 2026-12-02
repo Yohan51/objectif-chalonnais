@@ -223,3 +223,18 @@ html:root{--bg:#FFFFFF;}
 .oc-ecoute{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;border:2px solid var(--line,#D7E3EA);background:var(--surface,#fff);color:var(--ink,#183140);margin:4px 0 20px;}
 .oc-ecoute:hover{border-color:var(--sky-deep,#2E97C7);}
 .oc-ecoute:focus-visible{outline:3px solid var(--sky,#9FD8F5);outline-offset:2px;}
+
+
+/* ===== Bandeau défilant (ticker) — commun à toutes les pages ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.ticker{display:flex;align-items:stretch;background:#0F2230;color:#fff;overflow:hidden;height:40px;}
+.ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#C8231E;color:#fff;font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
+.ticker-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
+.ticker-track{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
+.ticker-move{display:inline-flex;white-space:nowrap;align-items:center;will-change:transform;animation:ticker 30s linear infinite;}
+.ticker-move .it{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-size:15px;font-weight:500;padding:0 26px;position:relative;color:#fff;text-decoration:none;}
+.ticker-move .it::after{content:"\25C6";position:absolute;right:-5px;color:var(--sky-deep,#2E97C7);font-size:8px;top:50%;transform:translateY(-50%);}
+.ticker-move a.it:hover{text-decoration:underline;}
+.ticker-move .it b{font-weight:700;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){ .ticker-move{animation:none;} }

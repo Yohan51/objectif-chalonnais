@@ -194,6 +194,13 @@
   </div>
 </nav>
 
+<!-- Bandeau défilant (accroches) -->
+<div class="ticker" id="ticker" data-titres="non" aria-label="L'Objectif Châlonnais">
+  <div class="ticker-label">L'Objectif</div>
+  <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
+</div>
+
+
 <div class="flash" id="flash"></div>
 <div class="copy-toast" id="toast">Résultat copié — colle-le où tu veux !</div>
 
@@ -532,5 +539,6 @@ shareBtn.addEventListener('click', () => {
 <script src="compteur.js" defer></script>
 <script src="push.js"></script>
 <script src="chat.js"></script>
+<script src="bandeau.js"></script>
 </body>
 </html>
