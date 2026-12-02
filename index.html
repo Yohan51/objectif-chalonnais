@@ -19,7 +19,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="site.css">
-<script src="theme.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FBFAF6">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -439,6 +438,7 @@
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;}
   }
+  #hero .hero-grid{grid-template-columns:minmax(0,1fr);}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -471,32 +471,13 @@
 
 <main>
   <section class="hero" id="hero">
-    <div class="hero-fond" aria-hidden="true"><img id="hero-img" alt="" decoding="async" fetchpriority="high"></div>
-    <a class="hero-credit" id="hero-credit" href="galerie.html" hidden></a>
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Média associatif · Châlons-en-Champagne</p>
         <h1>Châlons, vu par <em>ceux qui y vivent</em>.</h1>
         <p class="lead">Actualité locale, photographie, culture, sport et événements : une équipe de passionnés fait vivre Châlons-en-Champagne et ses alentours, avec vous.</p>
-        <div class="actions">
-          <a class="btn btn-main" href="bons-plans.html">Explorer les bons plans</a>
-          <a class="btn btn-ghost" href="galerie.html">Voir la galerie</a>
-        </div>
-        <p class="stat-ligne" id="stat-ligne" hidden><span class="fb-ab"><span class="fb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg></span><strong data-fb>179,671</strong></span> personnes nous suivent sur Facebook. Merci d'être là, ici aussi.</p>
+        <p class="stat-ligne" id="stat-ligne"><span class="fb-ab"><span class="fb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg></span><strong data-fb>179,671</strong></span> personnes nous suivent sur Facebook. Merci d'être là, ici aussi.</p>
         <p class="stat-ligne compteur" id="compteur" hidden><strong data-nb>0</strong><span>visites sur le site depuis le <span data-depuis></span></span></p>
-      </div>
-      <div class="finder vf" id="finder" aria-label="Notre communauté">
-        <div>Notre communauté</div>
-        <div class="big-ligne">
-          <span class="fb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg></span>
-          <div class="big" data-fb>170 196</div>
-        </div>
-        <p class="caption">personnes nous suivent sur Facebook. Merci d'être là, ici aussi.</p>
-        <dl>
-          <dt>Lieu</dt><dd>Châlons-en-Champagne, Marne</dd>
-          <dt>Coord.</dt><dd>48°57′ N · 4°22′ E</dd>
-          <dt>Réglage</dt><dd>f/2.8 · 1/250 s · ISO 200</dd>
-        </dl>
       </div>
     </div>
   </section>
@@ -949,6 +930,7 @@
   let candidatAlbum = null;
 
   function appliquer(u){
+    if(!heroImg) return;           // photo du hero retiree
     if(heroImg.dataset.src === u.src) return;
     heroImg.dataset.src = u.src;
     heroImg.onload = ()=>{
