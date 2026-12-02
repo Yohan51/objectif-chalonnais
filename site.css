@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 /* Barre de navigation commune à toutes les pages */
 .oc-nav{
   --oc-paper:#FBFAF6;
@@ -16,7 +16,7 @@
   padding-top:calc(10px + env(safe-area-inset-top, 0px));
   background:var(--oc-paper);
   border-bottom:1px solid #DCE6EC;
-  font-family:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 .oc-nav-logo{display:flex;align-items:center;flex-shrink:0;}
 .oc-nav-logo img{height:30px;width:auto;display:block;}
@@ -69,7 +69,7 @@
   background:#183140;color:#FBFAF6;
   border-radius:16px;padding:12px 12px 12px 14px;
   box-shadow:0 12px 32px -12px rgba(0,0,0,.45);
-  font-family:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size:14px;line-height:1.4;
 }
 .oc-install[hidden]{display:none !important;}
@@ -89,7 +89,7 @@
   background:rgba(10,24,34,.55);
   display:flex;align-items:flex-end;justify-content:center;
   padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px));
-  font-family:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   animation:oc-fade .2s ease-out;
 }
 .oc-welcome-card{
@@ -101,7 +101,7 @@
   animation:oc-rise .25s ease-out;
 }
 .oc-welcome-card img{width:64px;height:64px;border-radius:16px;}
-.oc-welcome-card h2{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:24px;font-weight:800;line-height:1.15;margin:4px 0 0;}
+.oc-welcome-card h2{font-family:'Oswald','Inter',system-ui,sans-serif;font-size:24px;font-weight:800;line-height:1.15;margin:4px 0 0;}
 .oc-welcome-card p{margin:0;font-size:15px;line-height:1.5;color:#4B6372;}
 .oc-welcome-card .oc-welcome-small{font-size:13px;}
 .oc-welcome-card button{
@@ -137,7 +137,7 @@
 .oc-direct-bandeau{
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   padding:12px 20px;background:#C8231E;color:#fff;text-decoration:none;
-  font-family:'Nunito',system-ui,sans-serif;font-weight:800;font-size:15.5px;line-height:1.3;
+  font-family:'Inter',system-ui,sans-serif;font-weight:800;font-size:15.5px;line-height:1.3;
 }
 .oc-direct-bandeau:hover .oc-live-voir{text-decoration:underline;}
 .oc-live-pastille{
@@ -259,3 +259,15 @@ html:root[data-theme="light"]{ --sky-deep:#C8231E; }
 
 /* Oswald : interlignage serré et léger interlettrage pour les titres */
 h1,h2,h3{letter-spacing:.2px;}
+
+
+/* ===== Phase 2 : texte en Inter, liens noirs, coins nets, titres affinés ===== */
+html:root{ --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --radius:6px; }
+/* Liens en noir (on garde le rouge pour les rubriques/accents) ; soulignés dans les articles */
+body a{ color:var(--ink); }
+.corps a{ text-decoration:underline; text-underline-offset:2px; }
+/* Coins plus nets : photos quasi droites, boutons/chips peu arrondis */
+.vignette,.vign,.alb-cover,.figure img,.corps img,.etat,.squelette{ border-radius:5px !important; }
+.btn,.chip{ border-radius:6px !important; }
+/* Oswald : interlignage resserré pour les titres */
+h1,h2,h3{ line-height:1.06 !important; }
