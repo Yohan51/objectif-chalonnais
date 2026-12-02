@@ -457,6 +457,17 @@
   .ticker-move .it b{font-weight:700;}
   @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion: reduce){ .ticker-move{animation:none;} }
+  /* Dernières actus (accueil) : titres plus sobres + séparateurs entre articles */
+  #dernieres-actus .actu h3{font-size:18px;font-weight:700;}
+  @media (max-width:900px){
+    #dernieres-actus .actus-grille{gap:0;}
+    #dernieres-actus .actu{grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line);}
+    #dernieres-actus .actu:first-child{padding-top:0;}
+    #dernieres-actus .actu:last-child{border-bottom:none;padding-bottom:0;}
+    #dernieres-actus .actu .vign{aspect-ratio:1/1;border-radius:10px;}
+    #dernieres-actus .actu h3{font-size:16px;line-height:1.25;}
+    #dernieres-actus .actu .quand{font-size:11px;}
+  }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
