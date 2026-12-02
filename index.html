@@ -442,6 +442,20 @@
   /* Ligne d'abonnés : badge + chiffre sur une ligne, texte dessous */
   #hero .stat-ligne{display:block;margin:22px 0 0;line-height:1.5;}
   #hero .stat-ligne .fb-ab{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  /* Classe pour masquer visuellement en gardant pour le référencement / lecteurs d'écran */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  /* ===== Bandeau défilant (ticker) ===== */
+  .ticker{display:flex;align-items:stretch;background:#0F2230;color:#fff;overflow:hidden;height:40px;}
+  .ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#C8231E;color:#fff;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
+  .ticker-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
+  .ticker-track{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
+  .ticker-move{display:inline-flex;white-space:nowrap;align-items:center;will-change:transform;animation:ticker 30s linear infinite;}
+  .ticker-move .it{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-size:15px;font-weight:500;padding:0 26px;position:relative;color:#fff;text-decoration:none;}
+  .ticker-move .it::after{content:"\25C6";position:absolute;right:-5px;color:var(--sky-deep);font-size:8px;top:50%;transform:translateY(-50%);}
+  .ticker-move a.it:hover{text-decoration:underline;}
+  .ticker-move .it b{font-weight:700;}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){ .ticker-move{animation:none;} }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -472,12 +486,18 @@
 </nav>
 <a class="oc-direct-bandeau" id="oc-bandeau-direct" href="direct.html" hidden></a>
 
+<!-- Bandeau défilant (ticker) : accroches + derniers titres -->
+<div class="ticker" id="ticker" aria-label="L'Objectif Châlonnais — à la une">
+  <div class="ticker-label">L'Objectif</div>
+  <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
+</div>
+
 <main>
   <section class="hero" id="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Média associatif · Châlons-en-Champagne</p>
-        <h1>Châlons, vu par <em>ceux qui y vivent</em>.</h1>
+        <h1 class="sr-only">Châlons, vu par ceux qui y vivent — L'Objectif Châlonnais</h1>
         <p class="lead">Actualité locale, photographie, culture, sport et événements : une équipe de passionnés fait vivre Châlons-en-Champagne et ses alentours, avec vous.</p>
         <p class="stat-ligne" id="stat-ligne"><span class="fb-ab"><span class="fb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg></span><strong data-fb>179,671</strong></span> personnes nous suivent sur Facebook. Merci d'être là, ici aussi.</p>
         <p class="stat-ligne compteur" id="compteur" hidden><strong data-nb>0</strong><span>visites sur le site depuis le <span data-depuis></span></span></p>
@@ -1069,5 +1089,6 @@ document.querySelectorAll('[data-illu]').forEach(box=>{
   });
 })();
 </script>
+<script src="bandeau.js"></script>
 </body>
 </html>
