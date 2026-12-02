@@ -163,7 +163,7 @@
 .oc-proposer-go{font-weight:800;color:var(--sky-deep,#2E97C7);white-space:nowrap;}
 
 /* ===== ACTUS : fil dense façon « journal » ===== */
-.temps-lecture{white-space:nowrap;}
+.temps-lecture,.vues{white-space:nowrap;}
 
 /* Article vedette (la « une ») */
 #liste .une{gap:22px !important;margin-bottom:26px !important;padding-bottom:26px;border-bottom:2px solid var(--line);}
