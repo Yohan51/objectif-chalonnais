@@ -217,3 +217,9 @@
 /* Plus prioritaire que le :root de chaque page en mode clair ;
    le mode sombre (plus spécifique) garde son fond foncé. */
 html:root{--bg:#FFFFFF;}
+
+
+/* ===== Bouton « Écouter l'article » (synthèse vocale) ===== */
+.oc-ecoute{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;border:2px solid var(--line,#D7E3EA);background:var(--surface,#fff);color:var(--ink,#183140);margin:4px 0 20px;}
+.oc-ecoute:hover{border-color:var(--sky-deep,#2E97C7);}
+.oc-ecoute:focus-visible{outline:3px solid var(--sky,#9FD8F5);outline-offset:2px;}
