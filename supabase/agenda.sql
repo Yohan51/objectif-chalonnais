@@ -61,15 +61,19 @@ create or replace function oc_private.maintenant_paris() returns timestamp
 language sql stable set search_path = '' as $$ select now() at time zone 'Europe/Paris' $$;
 create or replace function oc_private.aujourdhui() returns date
 language sql stable set search_path = '' as $$ select oc_private.maintenant_paris()::date $$;
+-- Lundi de la semaine d'une date (une sortie devient publique à partir de ce lundi-là)
+create or replace function oc_private.lundi(d date) returns date
+language sql immutable set search_path = '' as $$ select d - (extract(isodow from d)::int - 1) $$;
 
--- ---------- Public : sorties à venir (sans les sorties passées) ----------
+-- ---------- Public : sorties de la semaine en cours (les sorties des semaines
+-- suivantes restent en coulisses jusqu'au lundi de LEUR semaine) ----------
 create or replace function public.oc_agenda_public(p_jours int default 60) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(to_jsonb(a) - 'publie' - 'cree_le' - 'modifie_le' order by a.jour, a.heure nulls first, a.titre), '[]'::jsonb)
   from public.agenda a
   where a.publie
-    and coalesce(a.jour_fin, a.jour) >= oc_private.aujourdhui()
-    and a.jour <= oc_private.aujourdhui() + least(greatest(coalesce(p_jours, 60), 1), 180)
+    and coalesce(a.jour_fin, a.jour) >= oc_private.aujourdhui()      -- pas encore terminée
+    and oc_private.lundi(a.jour) <= oc_private.aujourdhui()          -- le lundi de sa semaine est arrivé
 $$;
 
 -- ---------- Équipe : liste (15 derniers jours compris) + réglages ----------
