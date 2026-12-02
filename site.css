@@ -161,20 +161,48 @@
 .oc-proposer > span:nth-child(2){flex:1;min-width:200px;}
 .oc-proposer-ico{font-size:26px;}
 .oc-proposer-go{font-weight:800;color:var(--sky-deep,#2E97C7);white-space:nowrap;}
-/* ===== ACTUS : photos plus compactes + temps de lecture ===== */
+
+/* ===== ACTUS : fil dense façon « journal » ===== */
 .temps-lecture{white-space:nowrap;}
 
-#liste .une .vignette{aspect-ratio:16/9 !important;}
-#liste .carte .vignette,
-#autres-grille .carte .vignette{aspect-ratio:16/9 !important;}
+/* Article vedette (la « une ») */
+#liste .une{gap:22px !important;margin-bottom:26px !important;padding-bottom:26px;border-bottom:2px solid var(--line);}
+#liste .une .vignette{aspect-ratio:16/10 !important;}
 
-/* Sur téléphone (l'appli) : vignette réduite, posée à côté du texte */
-@media (max-width:560px){
-  #liste .carte,
-  #autres-grille .carte{flex-direction:row !important;gap:14px !important;align-items:flex-start;}
-  #liste .carte .vignette,
-  #autres-grille .carte .vignette{flex:0 0 118px;width:118px;aspect-ratio:1/1 !important;border-radius:10px;}
-  #liste .carte h3,#autres-grille .carte h3{font-size:16.5px;}
-  #liste .carte p,#autres-grille .carte p{font-size:14px;-webkit-line-clamp:2;}
-  #liste .une .vignette{aspect-ratio:16/10 !important;}
+/* Les autres actus : liste de lignes compactes */
+#liste .grille{display:block !important;}
+#liste .grille .carte{
+  display:grid !important;grid-template-columns:150px minmax(0,1fr);
+  column-gap:16px;row-gap:4px;align-items:start;
+  padding:18px 0;border-bottom:1px solid var(--line);
 }
+#liste .grille .carte > .vignette{grid-column:1;grid-row:1 / 99;align-self:start;aspect-ratio:4/3 !important;border-radius:10px;}
+#liste .grille .carte > .meta,
+#liste .grille .carte > h3,
+#liste .grille .carte > p{grid-column:2;}
+#liste .grille .carte h3{font-size:19px;}
+#liste .grille .carte p{font-size:14.5px;-webkit-line-clamp:2;}
+
+/* Téléphone (l'appli) : encore plus dense */
+@media (max-width:560px){
+  #liste .une{grid-template-columns:104px minmax(0,1fr) !important;gap:14px !important;align-items:start;}
+  #liste .une .vignette{aspect-ratio:1/1 !important;}
+  #liste .une h2{font-size:19px !important;margin:0 0 6px !important;}
+  #liste .une p{display:none;}
+  #liste .une .btn{display:none;}
+  #liste .grille .carte{grid-template-columns:96px minmax(0,1fr);column-gap:12px;padding:14px 0;}
+  #liste .grille .carte h3{font-size:16px;}
+  #liste .grille .carte p{font-size:13.5px;}
+}
+
+/* « À lire aussi » : même liste compacte */
+#autres-grille{display:block !important;}
+#autres-grille .carte{
+  display:grid !important;grid-template-columns:110px minmax(0,1fr);
+  column-gap:14px;row-gap:3px;align-items:start;
+  padding:14px 0;border-bottom:1px solid var(--line);
+}
+#autres-grille .carte > .vignette{grid-column:1;grid-row:1 / 99;align-self:start;aspect-ratio:4/3 !important;border-radius:8px;}
+#autres-grille .carte > .meta,#autres-grille .carte > h3,#autres-grille .carte > p{grid-column:2;}
+#autres-grille .carte h3{font-size:16px;}
+#autres-grille .carte p{font-size:13.5px;-webkit-line-clamp:2;}
