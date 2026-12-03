@@ -142,7 +142,7 @@
 .oc-direct-bandeau:hover .oc-live-voir{text-decoration:underline;}
 .oc-live-pastille{
   display:inline-flex;align-items:center;gap:7px;flex-shrink:0;
-  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  font-family:'Inter',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
   background:#fff;color:#C8231E;border-radius:999px;padding:4px 10px 4px 9px;
 }
 .oc-live-pastille::before{content:'';width:8px;height:8px;border-radius:50%;background:#E5322D;animation:oc-pouls 1.6s ease-in-out infinite;}
@@ -229,7 +229,7 @@ html:root{--bg:#FFFFFF;}
 /* ===== Bandeau défilant (ticker) — commun à toutes les pages ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .ticker{display:flex;align-items:stretch;background:#0F2230;color:#fff;overflow:hidden;height:40px;}
-.ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#C8231E;color:#fff;font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
+.ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#C8231E;color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
 .ticker-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
 .ticker-track{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
 .ticker-move{display:inline-flex;white-space:nowrap;align-items:center;will-change:transform;animation:ticker 30s linear infinite;}
@@ -271,3 +271,6 @@ body a{ color:var(--ink); }
 .btn,.chip{ border-radius:6px !important; }
 /* Oswald : interlignage resserré pour les titres */
 h1,h2,h3{ line-height:1.06 !important; }
+
+/* Harmonisation : métadonnées (dates, rubriques, intertitres, bandeau) en Inter */
+html:root{ --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
