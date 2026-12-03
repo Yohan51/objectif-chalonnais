@@ -233,24 +233,25 @@ html:root{--bg:#FFFFFF;}
 .ticker-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
 .ticker-track{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
 .ticker-move{display:inline-flex;white-space:nowrap;align-items:center;will-change:transform;animation:ticker 30s linear infinite;}
-.ticker-move .it{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-size:15px;font-weight:600;padding:0 26px;position:relative;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.03em;}
+.ticker-move .it{font-family:var(--font-mono,'Inter',system-ui,sans-serif);font-size:13.5px;font-weight:600;padding:0 26px;position:relative;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.04em;}
 .ticker-move .it::after{content:"\25C6";position:absolute;right:-5px;color:var(--sky-deep,#2E97C7);font-size:8px;top:50%;transform:translateY(-50%);}
 .ticker-move a.it:hover{text-decoration:underline;}
 .ticker-move .it b{font-weight:700;}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){ .ticker-move{animation:none;} }
 
-/* Bandeau météo statique (sous le ticker) — plus clair, texte en mono */
-.meteo-bandeau{display:flex;align-items:stretch;background:var(--surface,#fff);color:var(--ink,#14202A);overflow:hidden;min-height:34px;border-bottom:1px solid var(--line,#D7E3EA);}
+/* Bandeau météo statique (sous le ticker) — même habillage que le ticker */
+.meteo-bandeau{display:flex;align-items:stretch;background:#0F2230;color:#fff;overflow:hidden;min-height:40px;border-top:1px solid rgba(255,255,255,.12);}
 .meteo-bandeau[hidden]{display:none;}
-.meteo-label{flex:0 0 auto;display:flex;align-items:center;background:var(--sky-deep,#C8231E);color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:0 13px;}
-.meteo-contenu{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;overflow:hidden;padding:0 14px;
-  font-family:var(--font-mono,'Inter',monospace);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--ink,#14202A);}
+.meteo-label{flex:0 0 auto;display:flex;align-items:center;background:#C8231E;color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
+.meteo-contenu{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;overflow:hidden;padding:0 16px;
+  font-family:var(--font-mono,'Inter',monospace);font-size:13.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#fff;}
 .meteo-contenu .it{white-space:nowrap;}
-.meteo-contenu .it + .it::before{content:"\00B7";color:var(--sky-deep,#C8231E);font-weight:700;font-size:14px;margin:0 11px;}
-.meteo-contenu b{font-weight:700;color:var(--ink,#14202A);}
+.meteo-contenu .it + .it::before{content:"\00B7";color:var(--sky-deep,#C8231E);font-weight:700;font-size:15px;margin:0 12px;}
+.meteo-contenu b{font-weight:700;color:#fff;}
 @media (max-width:560px){
-  .meteo-contenu{flex-wrap:wrap;overflow:visible;padding:6px 14px;row-gap:3px;}
+  .meteo-bandeau{min-height:40px;}
+  .meteo-contenu{flex-wrap:wrap;overflow:visible;padding:7px 16px;row-gap:3px;}
   .meteo-contenu .sec{display:none;}
 }
 
