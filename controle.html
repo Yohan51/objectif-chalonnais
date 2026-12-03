@@ -8,6 +8,7 @@
 <title>Contrôle d'entrée — L'Objectif Châlonnais</title>
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
   :root{
@@ -62,6 +63,20 @@
   details summary{cursor:pointer;font-weight:700;font-size:14.5px;}
   .login{max-width:360px;margin:12vh auto 0;text-align:center;}
   .login input{text-align:center;margin:14px 0 10px;}
+
+  /* === Harmonisation graphique « média en ligne » (espace équipe) === */
+  html:root{
+    --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bg:#FFFFFF;
+    --ink:#14202A;
+    --sky:#C8231E;
+    --sky-deep:#C8231E;
+  }
+  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; --sky-deep:#FF6B5E; } }
+  html:root[data-theme="dark"]{ --sky:#FF6B5E; --sky-deep:#FF6B5E; }
+  html a{ color:var(--ink); }
 </style>
 </head>
 <body>

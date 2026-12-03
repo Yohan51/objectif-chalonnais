@@ -7,6 +7,7 @@
 <title>Tirage au sort — L'Objectif Châlonnais</title>
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -295,6 +296,20 @@
   @media (prefers-reduced-motion: reduce){
     .winner-card{animation:none;}
   }
+
+  /* === Harmonisation graphique « média en ligne » (espace équipe) === */
+  html:root{
+    --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bg:#FFFFFF;
+    --ink:#14202A;
+    --sky:#C8231E;
+    --sky-deep:#C8231E;
+  }
+  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; --sky-deep:#FF6B5E; } }
+  html:root[data-theme="dark"]{ --sky:#FF6B5E; --sky-deep:#FF6B5E; }
+  html a{ color:var(--ink); }
 </style>
 </head>
 <body>

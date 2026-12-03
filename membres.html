@@ -74,10 +74,10 @@
     --bg:#FFFFFF;
     --ink:#14202A;
     --sky:#C8231E;
+    --sky-deep:#C8231E;
   }
-  /* Mode sombre : on garde le fond foncé natif, accent rouge plus clair */
-  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; } }
-  html:root[data-theme="dark"]{ --sky:#FF6B5E; }
+  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; --sky-deep:#FF6B5E; } }
+  html:root[data-theme="dark"]{ --sky:#FF6B5E; --sky-deep:#FF6B5E; }
   html a{ color:var(--ink); }
 </style>
 </head>

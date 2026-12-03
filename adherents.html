@@ -7,6 +7,7 @@
 <title>Adhérents — L'Objectif Châlonnais</title>
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
   :root{
@@ -83,6 +84,20 @@
   .dlg .actions{justify-content:center;}
   .dlg .note{font-size:13px;color:var(--ink-soft);margin-top:12px;}
   @media (max-width:640px){ .grille{grid-template-columns:minmax(0,1fr);} .chiffres{grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+  /* === Harmonisation graphique « média en ligne » (espace équipe) === */
+  html:root{
+    --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bg:#FFFFFF;
+    --ink:#14202A;
+    --sky:#C8231E;
+    --sky-deep:#C8231E;
+  }
+  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; --sky-deep:#FF6B5E; } }
+  html:root[data-theme="dark"]{ --sky:#FF6B5E; --sky-deep:#FF6B5E; }
+  html a{ color:var(--ink); }
 </style>
 </head>
 <body>
