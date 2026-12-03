@@ -426,7 +426,11 @@
     padding-block:28px 40px;
     font-size:13.5px;color:var(--ink-soft);
   }
-  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;}
+  footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;}
+  footer .f-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;}
+  footer .f-liens a{color:var(--ink);font-weight:600;text-decoration:none;}
+  footer .f-liens a:hover{color:var(--sky-deep);text-decoration:underline;}
+  footer .f-bas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;width:100%;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-soft);}
 
   @media (max-width:700px){ .tools{grid-template-columns:minmax(0,1fr);} }
   @media (max-width:760px){
@@ -632,14 +636,18 @@
 
 <footer>
   <div class="wrap">
-    <span>© L'Objectif Châlonnais · Association loi 1901</span>
-    <a href="#nous-suivre">Nous suivre</a>
-    <a href="partenaires.html">Nos partenaires</a>
-    <a href="proposer.html">Envoyez-nous votre info</a>
-    <a href="#" id="install-link">Installer l'application</a>
-    <a href="mentions-legales.html">Mentions légales et confidentialité</a>
-    <a href="equipe.html">Espace équipe</a>
-    <span>Fait avec passion à Châlons-en-Champagne</span>
+    <nav class="f-liens">
+      <a href="#nous-suivre">Nous suivre</a>
+      <a href="partenaires.html">Nos partenaires</a>
+      <a href="proposer.html">Envoyez-nous votre info</a>
+      <a href="#" id="install-link">Installer l'application</a>
+      <a href="equipe.html">Espace équipe</a>
+      <a href="mentions-legales.html">Mentions légales et confidentialité</a>
+    </nav>
+    <div class="f-bas">
+      <span>© L'Objectif Châlonnais · Association loi 1901</span>
+      <span>Fait avec passion à Châlons-en-Champagne</span>
+    </div>
   </div>
 </footer>
 
