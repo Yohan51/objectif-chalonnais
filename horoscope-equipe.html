@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Horoscope — Espace équipe — L'Objectif Châlonnais</title>
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#FFFFFF; --surface:#FFFFFF; --ink:#14202A; --ink-soft:#4B6372; --muted:#7A8F9C; --line:#D7E3EA; --tile:#E3EDF2;
+    --sky:#C8231E; --sky-deep:#C8231E; --err:#C0472F; --btn:#14202A; --btn-ink:#FFFFFF; --ok:#2E7D57;
+    --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F2230; --surface:#183140; --ink:#EAF4F9; --ink-soft:#A9C2D0; --muted:#7F99A8; --line:#2B4A5E; --tile:#1D3A4C;
+      --sky:#FF6B5E; --sky-deep:#FF6B5E; --err:#F08A73; --btn:#EAF4F9; --btn-ink:#0F2230; --ok:#6FCF97; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F2230; --surface:#183140; --ink:#EAF4F9; --ink-soft:#A9C2D0; --muted:#7F99A8; --line:#2B4A5E; --tile:#1D3A4C;
+    --sky:#FF6B5E; --sky-deep:#FF6B5E; --err:#F08A73; --btn:#EAF4F9; --btn-ink:#0F2230; --ok:#6FCF97; color-scheme:dark;
+  }
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html,body{margin:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;}
+  a{color:var(--ink);}
+  :focus-visible{outline:3px solid #9FD8F5;outline-offset:3px;}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 72px;}
+  h1,h2{font-family:var(--font-display);line-height:1.08;margin:0;}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin:0;}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:700;margin-top:6px;text-transform:uppercase;}
+  .sous{color:var(--ink-soft);margin:8px 0 0;}
+  .haut{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+  .haut-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--btn);border-radius:6px;padding:10px 18px;background:var(--btn);color:var(--btn-ink);cursor:pointer;text-decoration:none;}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn:disabled{opacity:.5;cursor:default;}
+
+  .login{max-width:380px;margin:10vh auto 0;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 26px;}
+  .login img{width:84px;height:auto;margin-bottom:8px;}
+  .login h1{font-size:26px;}
+  .login p{color:var(--ink-soft);font-size:15px;margin:6px 0 0;}
+  .login input[type=password]{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center;margin:18px 0 10px;}
+  .login .btn{width:100%;}
+  .err{color:var(--err);font-size:14px;margin:10px 0 0;}
+
+  .blocs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 22px;}
+  .bloc-chip{font:inherit;font-weight:600;font-size:14px;border:1.5px solid var(--line);border-radius:6px;padding:8px 14px;background:var(--surface);color:var(--ink);cursor:pointer;}
+  .bloc-chip[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff;}
+  .bloc-chip .pt{display:inline-block;margin-left:6px;font-family:var(--font-mono);font-size:11px;color:inherit;opacity:.85;}
+  .info-sem{font-size:14px;color:var(--ink-soft);margin:0 0 18px;}
+
+  .signe-edit{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+  .signe-edit .tete{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .signe-edit .sym{font-size:24px;color:var(--sky-deep);line-height:1;}
+  .signe-edit h2{font-size:18px;font-weight:700;}
+  .signe-edit .cpt{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+  .signe-edit textarea{width:100%;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;min-height:62px;}
+  .barre-save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;}
+  .barre-save .msg{font-size:14px;color:var(--ink-soft);}
+  .skel{color:var(--ink-soft);padding:30px 0;text-align:center;}
+
+  .oc-theme-eq{position:fixed;right:14px;bottom:14px;z-index:9999;width:42px;height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:19px;line-height:1;}
+</style>
+<script>
+(function(){
+  try{var t=localStorage.getItem('oc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+  function eff(){var t=document.documentElement.dataset.theme;if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}
+  function poser(){
+    if(document.querySelector('.oc-theme-eq'))return;
+    var b=document.createElement('button');b.type='button';b.className='oc-theme-eq';
+    function maj(){var e=eff();b.textContent=e==='dark'?'☀':'☾';b.setAttribute('aria-label',e==='dark'?'Mode clair':'Mode sombre');b.setAttribute('title',e==='dark'?'Mode clair':'Mode sombre');}
+    b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('oc-theme',n);}catch(e){}maj();});
+    document.body.appendChild(b);maj();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser);else poser();
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <form class="login" id="vue-login">
+    <img src="icons/logo-carre.png" alt="L'Objectif Châlonnais">
+    <h1>Horoscope</h1>
+    <p>Modifier les textes de l'horoscope de la semaine.</p>
+    <input type="password" id="l-code" placeholder="Code modérateur" autocomplete="current-password" aria-label="Code modérateur">
+    <button class="btn" id="l-btn" type="submit">Se connecter</button>
+    <p class="err" id="l-msg" hidden></p>
+  </form>
+
+  <main id="vue-app" hidden>
+    <div class="haut">
+      <div>
+        <p class="eyebrow">Espace équipe</p>
+        <h1>Horoscope</h1>
+        <p class="sous">La banque tourne toute seule : chaque semaine, le site affiche un bloc différent. Modifiez les textes quand vous voulez.</p>
+      </div>
+      <div class="haut-btns">
+        <a class="btn ghost" href="horoscope.html" target="_blank" rel="noopener">Voir la page ↗</a>
+        <a class="btn ghost" href="equipe.html">← Espace équipe</a>
+      </div>
+    </div>
+
+    <div class="blocs" id="blocs" role="group" aria-label="Choisir la semaine à modifier"></div>
+    <p class="info-sem" id="info-sem"></p>
+
+    <div id="editeur"><p class="skel">Chargement…</p></div>
+
+    <div class="barre-save" id="barre" hidden>
+      <button class="btn" id="save" type="button">Enregistrer ce bloc</button>
+      <span class="msg" id="save-msg"></span>
+    </div>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var cfg = window.OC_CONFIG || {};
+  var BASE = (cfg.supabaseUrl||'').replace(/\/+$/,''), CLE = cfg.supabaseCle||'';
+  var CLE_SESSION = 'oc-redaction-code';
+  var $ = function(id){ return document.getElementById(id); };
+  var H = { apikey:CLE, 'Content-Type':'application/json' }; if(CLE.indexOf('eyJ')===0) H.Authorization='Bearer '+CLE;
+  function rpc(nom, params){
+    return fetch(BASE+'/rest/v1/rpc/'+nom, { method:'POST', headers:H, body:JSON.stringify(params||{}) })
+      .then(function(r){ return r.json().catch(function(){return null;}); });
+  }
+  var SIGNES = [
+    ['belier','♈','Bélier'],['taureau','♉','Taureau'],['gemeaux','♊','Gémeaux'],
+    ['cancer','♋','Cancer'],['lion','♌','Lion'],['vierge','♍','Vierge'],
+    ['balance','♎','Balance'],['scorpion','♏','Scorpion'],['sagittaire','♐','Sagittaire'],
+    ['capricorne','♑','Capricorne'],['verseau','♒','Verseau'],['poissons','♓','Poissons']
+  ];
+  var code = null;           // code modérateur en mémoire
+  var banque = {};           // bloc -> { signe: texte }
+  var nbBlocs = 0, courant = 0, blocActif = 0;
+
+  function lireCode(){ try{ return sessionStorage.getItem(CLE_SESSION); }catch(e){ return null; } }
+  function ecrireCode(c){ try{ sessionStorage.setItem(CLE_SESSION, c); }catch(e){} }
+
+  // ---------- Connexion ----------
+  function entrer(donnees){
+    $('vue-login').hidden = true; $('vue-app').hidden = false;
+    nbBlocs = Math.max(1, donnees.blocs || 0);
+    courant = donnees.courant || 0;
+    banque = {};
+    (donnees.entrees || []).forEach(function(e){
+      if(!banque[e.bloc]) banque[e.bloc] = {};
+      banque[e.bloc][e.signe] = e.texte || '';
+    });
+    blocActif = courant;
+    dessinerBlocs();
+    dessinerEditeur();
+  }
+  function connecter(c){
+    return rpc('oc_horoscope_liste', { p_code:c }).then(function(d){
+      if(!d || d.erreur) throw new Error((d && d.erreur) || 'Code incorrect.');
+      code = c; ecrireCode(c);
+      entrer(d);
+    });
+  }
+  $('vue-login').addEventListener('submit', function(e){
+    e.preventDefault();
+    var c = $('l-code').value; if(!c) return;
+    $('l-msg').hidden = true; $('l-btn').disabled = true;
+    connecter(c).then(function(){ $('l-code').value=''; })
+      .catch(function(err){ $('l-msg').textContent = err.message; $('l-msg').hidden = false; })
+      .then(function(){ $('l-btn').disabled = false; });
+  });
+  (function(){
+    var c = lireCode();
+    if(c){ connecter(c).catch(function(){ /* code périmé : on reste sur le login */ }); }
+    if(!code) $('l-code').focus();
+  })();
+
+  // ---------- Sélecteur de blocs (semaines) ----------
+  function dessinerBlocs(){
+    var box = $('blocs'); box.innerHTML = '';
+    for(var i=0;i<nbBlocs;i++){
+      (function(i){
+        var b = document.createElement('button');
+        b.type='button'; b.className='bloc-chip';
+        b.setAttribute('aria-pressed', i===blocActif ? 'true':'false');
+        b.innerHTML = 'Bloc '+(i+1) + (i===courant ? '<span class="pt">· cette semaine</span>' : '');
+        b.addEventListener('click', function(){ sauverLocal(); blocActif=i; dessinerBlocs(); dessinerEditeur(); });
+        box.appendChild(b);
+      })(i);
+    }
+  }
+  function dessinerEditeur(){
+    var cont = $('editeur'); cont.innerHTML='';
+    var jeu = banque[blocActif] || {};
+    $('info-sem').textContent = blocActif===courant
+      ? 'Ce bloc est affiché sur le site cette semaine.'
+      : 'Ce bloc sera affiché dans '+( (blocActif - courant + nbBlocs) % nbBlocs )+' semaine(s).';
+    SIGNES.forEach(function(s){
+      var val = jeu[s[0]] || '';
+      var card = document.createElement('div'); card.className='signe-edit';
+      card.innerHTML =
+        '<div class="tete"><span class="sym" aria-hidden="true">'+s[1]+'</span>'+
+        '<h2>'+s[2]+'</h2><span class="cpt" data-cpt></span></div>'+
+        '<textarea data-signe="'+s[0]+'" maxlength="400" rows="2"></textarea>';
+      var ta = card.querySelector('textarea'); ta.value = val;
+      var cpt = card.querySelector('[data-cpt]');
+      function majCpt(){ cpt.textContent = ta.value.length + '/400'; }
+      ta.addEventListener('input', majCpt); majCpt();
+      cont.appendChild(card);
+    });
+    $('barre').hidden = false;
+  }
+  function sauverLocal(){
+    if(!banque[blocActif]) banque[blocActif]={};
+    document.querySelectorAll('#editeur textarea[data-signe]').forEach(function(ta){
+      banque[blocActif][ta.getAttribute('data-signe')] = ta.value;
+    });
+  }
+
+  // ---------- Enregistrer ce bloc ----------
+  $('save').addEventListener('click', function(){
+    sauverLocal();
+    var c = lireCode() || code;
+    if(!c){ $('save-msg').style.color='var(--err)'; $('save-msg').textContent='Reconnectez-vous.'; return; }
+    var jeu = banque[blocActif] || {};
+    var taches = SIGNES.map(function(s){
+      return rpc('oc_horoscope_definir', { p_code:c, p_bloc:blocActif, p_signe:s[0], p_texte:(jeu[s[0]]||'') });
+    });
+    $('save').disabled = true; $('save-msg').style.color='var(--ink-soft)'; $('save-msg').textContent='Enregistrement…';
+    Promise.all(taches).then(function(rs){
+      var ko = rs.filter(function(r){ return !r || r.erreur || !r.ok; });
+      if(ko.length){ $('save-msg').style.color='var(--err)'; $('save-msg').textContent=(ko[0]&&ko[0].erreur)||'Certains textes n\'ont pas été enregistrés.'; }
+      else { $('save-msg').style.color='var(--ok)'; $('save-msg').textContent='✓ Bloc enregistré'; }
+    }).catch(function(){
+      $('save-msg').style.color='var(--err)'; $('save-msg').textContent='Échec réseau.';
+    }).then(function(){ $('save').disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>

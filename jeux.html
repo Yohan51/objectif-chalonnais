@@ -19,7 +19,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="site.css">
-<script src="theme.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FBFAF6">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -166,19 +165,18 @@
   </div>
 </nav>
 
-<!-- Bandeau défilant (accroches) -->
-<div class="ticker" id="ticker" data-titres="non" aria-label="L'Objectif Châlonnais">
-  <div class="ticker-label">L'Objectif</div>
-  <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
-</div>
-
-
 <main class="wrap">
   <div class="page-head">
     <p class="eyebrow">L'Objectif Châlonnais</p>
     <h1>Jeux concours</h1>
     <p>Places de spectacle, repas, cadeaux de nos partenaires : participez gratuitement et croisez les doigts pour le tirage au sort.</p>
   </div>
+
+  <a href="horoscope.html" style="display:flex;align-items:center;gap:12px;margin:0 0 24px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;">
+    <span style="font-size:26px;line-height:1;" aria-hidden="true">🔮</span>
+    <span><strong style="font-weight:700;">L'horoscope de la semaine</strong><br><span style="color:var(--ink-soft);font-size:14.5px;">Votre semaine signe par signe, avec une touche châlonnaise.</span></span>
+    <span style="margin-left:auto;color:var(--sky-deep);font-weight:700;">Lire →</span>
+  </a>
 
   <div id="en-cours"></div>
   <div class="etat" id="etat" hidden></div>
@@ -435,6 +433,5 @@
   charger();
 })();
 </script>
-<script src="bandeau.js"></script>
 </body>
 </html>
