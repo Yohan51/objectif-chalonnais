@@ -50,9 +50,9 @@
     band.className = 'meteo-bandeau'; band.id = 'meteo-bandeau'; band.hidden = true;
     band.setAttribute('aria-label', 'Météo du jour à Châlons-en-Champagne');
     band.innerHTML = '<div class="meteo-label">Météo</div>'
-      + '<div class="meteo-track"><div class="meteo-move" id="meteo-move"></div></div>';
+      + '<div class="meteo-contenu" id="meteo-contenu"></div>';
     ticker.parentNode.insertBefore(band, ticker.nextSibling);
-    var mv = band.querySelector('#meteo-move');
+    var mv = band.querySelector('#meteo-contenu');
 
     var CODES = {0:'Ciel dégagé',1:'Plutôt dégagé',2:'Partiellement nuageux',3:'Couvert',
       45:'Brouillard',48:'Brouillard givrant',51:'Bruine légère',53:'Bruine',55:'Bruine forte',
@@ -77,17 +77,12 @@
       if(c.temperature_2m != null) items.push('<span class="it">Maintenant <b>' + deg(c.temperature_2m) + '</b>'
         + (c.apparent_temperature != null ? ' (ressenti ' + deg(c.apparent_temperature) + ')' : '') + '</span>');
       if(dy.temperature_2m_min && dy.temperature_2m_max)
-        items.push('<span class="it">Min ' + deg(dy.temperature_2m_min[0]) + ' · Max <b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
-      if(c.wind_speed_10m != null) items.push('<span class="it">Vent ' + Math.round(c.wind_speed_10m) + ' km/h</span>');
-      if(dy.sunrise && dy.sunset) items.push('<span class="it">Lever ' + hm(dy.sunrise[0]) + ' · Coucher ' + hm(dy.sunset[0]) + '</span>');
+        items.push('<span class="it">Min ' + deg(dy.temperature_2m_min[0]) + ' / Max <b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
+      if(c.wind_speed_10m != null) items.push('<span class="it sec">Vent ' + Math.round(c.wind_speed_10m) + ' km/h</span>');
+      if(dy.sunrise && dy.sunset) items.push('<span class="it sec">Lever ' + hm(dy.sunrise[0]) + ' / Coucher ' + hm(dy.sunset[0]) + '</span>');
       if(items.length < 2) return;
-      var seq = items.join('');
-      mv.innerHTML = seq + seq;
+      mv.innerHTML = items.join('');
       band.hidden = false;
-      requestAnimationFrame(function(){
-        var demi = mv.scrollWidth / 2;
-        mv.style.animationDuration = Math.max(18, Math.round(demi / 60)) + 's';
-      });
     }).catch(function(){ /* météo indisponible : le bandeau reste masqué */ });
   }
 
