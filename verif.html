@@ -45,20 +45,36 @@
   .note a{color:var(--sky);font-weight:700;}
   .charge{text-align:center;color:var(--ink-soft);margin-top:20vh;}
 
-  /* === Harmonisation graphique « média en ligne » (espace équipe) === */
+  /* === Harmonisation + mode sombre manuel (espace équipe) === */
   html:root{
     --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
     --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --bg:#FFFFFF;
-    --ink:#14202A;
-    --sky:#C8231E;
-    --sky-deep:#C8231E;
+    --bg:#FFFFFF; --ink:#14202A; --sky:#C8231E; --sky-deep:#C8231E;
   }
   @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; --sky-deep:#FF6B5E; } }
-  html:root[data-theme="dark"]{ --sky:#FF6B5E; --sky-deep:#FF6B5E; }
+  html:root[data-theme="dark"]{
+    --bg:#0F2230; --surface:#183140; --ink:#EAF4F9; --ink-soft:#A9C2D0; --muted:#7F99A8;
+    --line:#2B4A5E; --tile:#1D3A4C; --sky:#FF6B5E; --sky-deep:#FF6B5E; --btn:#EAF4F9; --btn-ink:#0F2230;
+    --err:#F08A73; --err-bg:#3D211B; --ok:#6FCF97; --ok-bg:#163A2A; color-scheme:dark;
+  }
   html a{ color:var(--ink); }
+  .oc-theme-eq{position:fixed;right:14px;bottom:14px;z-index:9999;width:42px;height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:19px;line-height:1;}
 </style>
+<script>
+(function(){
+  try{var t=localStorage.getItem('oc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+  function eff(){var t=document.documentElement.dataset.theme;if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}
+  function poser(){
+    if(document.querySelector('.oc-theme-eq'))return;
+    var b=document.createElement('button');b.type='button';b.className='oc-theme-eq';
+    function maj(){var e=eff();b.textContent=e==='dark'?'☀':'☾';b.setAttribute('aria-label',e==='dark'?'Mode clair':'Mode sombre');b.setAttribute('title',e==='dark'?'Mode clair':'Mode sombre');}
+    b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('oc-theme',n);}catch(e){}maj();});
+    document.body.appendChild(b);maj();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser);else poser();
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
