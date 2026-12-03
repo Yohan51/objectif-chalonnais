@@ -907,12 +907,12 @@
 <script src="chat.js"></script>
 <script>document.querySelectorAll('[data-chat]').forEach(a=> a.addEventListener('click', e=>{ if(window.OCChat){ e.preventDefault(); window.OCChat.ouvrir(a.dataset.chat); } }));</script>
 <script>
-/* Compteur animé du nombre d'abonnés Facebook : défile de 0 au total quand il entre à l'écran.
-   Le total est simplement le chiffre écrit dans le HTML (data-fb) — rien d'autre à changer. */
+/* Nombre d'abonnés Facebook : lu en direct depuis Supabase (réglable dans l'espace équipe),
+   puis animé de 0 au total. Repli sur la valeur écrite dans le HTML si la base est injoignable. */
 (function(){
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fmt = function(n){ return n.toLocaleString('fr-FR'); };
-  document.querySelectorAll('[data-fb]').forEach(function(el){
+  function animer(el){
     var cible = parseInt((el.textContent||'').replace(/[^\d]/g,''), 10);
     if(!cible) return;
     if(reduit || !('IntersectionObserver' in window)){ el.textContent = fmt(cible); return; }
@@ -928,7 +928,19 @@
       })(t0);
     });
     io.observe(el);
-  });
+  }
+  function lancer(){ document.querySelectorAll('[data-fb]').forEach(animer); }
+  var cfg = window.OC_CONFIG || {};
+  var BASE = (cfg.supabaseUrl||'').replace(/\/+$/,''), CLE = cfg.supabaseCle||'';
+  if(BASE && CLE){
+    var H = { apikey: CLE, 'Content-Type':'application/json' };
+    if(CLE.indexOf('eyJ')===0) H.Authorization = 'Bearer ' + CLE;
+    fetch(BASE+'/rest/v1/rpc/oc_reglage', { method:'POST', headers:H, body: JSON.stringify({ p_cle:'abonnes_facebook' }) })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(v){ var n = parseInt(String(v==null?'':v).replace(/[^\d]/g,''), 10); if(n>0){ document.querySelectorAll('[data-fb]').forEach(function(el){ el.textContent = fmt(n); }); } })
+      .catch(function(){})
+      .then(lancer);
+  } else { lancer(); }
 })();
 </script>
 <script src="bandeau.js"></script>

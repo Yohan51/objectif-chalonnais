@@ -215,6 +215,19 @@
       </div>
     </section>
 
+    <section style="margin-top:28px;">
+      <h2 style="font-size:20px;margin-bottom:12px;">Réglages du site</h2>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink);">
+          Abonnés Facebook <span style="font-weight:400;color:var(--ink-soft);">(affiché sur l'accueil)</span>
+          <input type="number" id="r-fb" inputmode="numeric" min="0" placeholder="179671"
+                 style="font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:180px;">
+        </label>
+        <button class="btn" id="r-fb-save" type="button">Mettre à jour</button>
+        <span id="r-fb-msg" style="font-size:14px;color:var(--ink-soft);"></span>
+      </div>
+    </section>
+
     <p class="note" id="note-souvenir"></p>
   </main>
 </div>
@@ -354,6 +367,29 @@
     }catch(e){ etat('e-plans', '—'); }
   }
   setInterval(()=>{ if(code && !document.hidden) remplir(); }, 60000);
+})();
+</script>
+<script>
+(function(){
+  var cfg = window.OC_CONFIG || {};
+  var BASE = (cfg.supabaseUrl||'').replace(/\/+$/,''), CLE = cfg.supabaseCle||'';
+  var inp=document.getElementById('r-fb'), btn=document.getElementById('r-fb-save'), msg=document.getElementById('r-fb-msg');
+  if(!BASE||!CLE||!inp||!btn) return;
+  var H={apikey:CLE,'Content-Type':'application/json'}; if(CLE.indexOf('eyJ')===0)H.Authorization='Bearer '+CLE;
+  function rpc(nom,params){ return fetch(BASE+'/rest/v1/rpc/'+nom,{method:'POST',headers:H,body:JSON.stringify(params)}).then(function(r){return r.ok?r.json():null;}); }
+  rpc('oc_reglage',{p_cle:'abonnes_facebook'}).then(function(v){ var n=parseInt(String(v==null?'':v).replace(/[^\d]/g,''),10); if(n>0) inp.value=n; }).catch(function(){});
+  btn.addEventListener('click', function(){
+    var code=null; try{ code=sessionStorage.getItem('oc-redaction-code'); }catch(e){}
+    var n=parseInt(String(inp.value||'').replace(/[^\d]/g,''),10);
+    if(!code){ msg.textContent='Reconnectez-vous.'; return; }
+    if(!(n>0)){ msg.textContent='Nombre invalide.'; return; }
+    btn.disabled=true; msg.style.color='var(--ink-soft)'; msg.textContent='Enregistrement…';
+    rpc('oc_reglage_definir',{p_code:code,p_cle:'abonnes_facebook',p_valeur:String(n)}).then(function(r){
+      if(r&&r.ok){ msg.style.color='var(--ok,#2E7D57)'; msg.textContent='✓ Mis à jour (visible sur l\'accueil)'; }
+      else { msg.style.color='var(--err,#C0472F)'; msg.textContent=(r&&r.erreur)||'Échec.'; }
+    }).catch(function(){ msg.style.color='var(--err,#C0472F)'; msg.textContent='Échec réseau.'; })
+    .then(function(){ btn.disabled=false; });
+  });
 })();
 </script>
 </body>
