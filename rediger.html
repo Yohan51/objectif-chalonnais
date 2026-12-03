@@ -6,9 +6,9 @@
 <title>Rédaction — L'Objectif Châlonnais</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="site.css">
-<script src="theme.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FBFAF6">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -144,6 +144,18 @@
   .alerte-auto .hint{ margin:4px 0 0 26px; }
   .alerte-auto.faite label{ display:none; }
   .alerte-auto.faite .hint{ margin-left:0; font-weight:700; }
+
+  /* === Harmonisation graphique « média en ligne » (espace équipe) === */
+  html:root{
+    --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ink:#14202A;
+    --sky:#C8231E;
+  }
+  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; } }
+  html:root[data-theme="dark"]{ --sky:#FF6B5E; }
+  html a{ color:var(--ink); }
 </style>
 </head>
 <body>
@@ -160,13 +172,6 @@
     <a href="messages.html">Messages</a>
   </div>
 </nav>
-
-<!-- Bandeau défilant (accroches) -->
-<div class="ticker" id="ticker" data-titres="non" aria-label="L'Objectif Châlonnais">
-  <div class="ticker-label">L'Objectif</div>
-  <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
-</div>
-
 
 <main class="wrap">
   <!-- Connexion -->
@@ -699,6 +704,5 @@
   if(enMemoire && A.configure){ connecter(enMemoire).catch(e=>{ if(/incorrect/i.test(e.message)) OCEquipe.oublier(); }); }
 })();
 </script>
-<script src="bandeau.js"></script>
 </body>
 </html>

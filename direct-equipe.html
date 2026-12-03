@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
   :root{
@@ -71,6 +72,18 @@
   .err{color:var(--err);font-size:14px;}
   .ligne2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;}
   @media (max-width:600px){ .ligne2{grid-template-columns:minmax(0,1fr);} .btn.go{width:100%;justify-content:center;} }
+
+  /* === Harmonisation graphique « média en ligne » (espace équipe) === */
+  html:root{
+    --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ink:#14202A;
+    --sky:#C8231E;
+  }
+  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; } }
+  html:root[data-theme="dark"]{ --sky:#FF6B5E; }
+  html a{ color:var(--ink); }
 </style>
 </head>
 <body>

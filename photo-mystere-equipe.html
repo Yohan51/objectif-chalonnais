@@ -42,7 +42,20 @@
   .err{color:var(--err);font-size:14px;}
   .hint{color:var(--muted);font-size:13px;margin:6px 0 0;}
   @media (max-width:520px){ .ligne2{grid-template-columns:1fr;} }
+
+  /* === Harmonisation graphique « média en ligne » (espace équipe) === */
+  html:root{
+    --font-display:'Oswald','Arial Narrow',system-ui,sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ink:#14202A;
+    --sky:#C8231E;
+  }
+  @media (prefers-color-scheme:dark){ html:root:not([data-theme="light"]){ --sky:#FF6B5E; } }
+  html:root[data-theme="dark"]{ --sky:#FF6B5E; }
+  html a{ color:var(--ink); }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 </head>
 <body>
 <div class="wrap">
