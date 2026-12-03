@@ -483,6 +483,18 @@
     #derniers-albums .alb h3{font-size:16px;font-weight:700;align-self:end;}
     #derniers-albums .alb .d{margin-top:0;align-self:start;}
   }
+
+  /* Horoscope épinglé (accueil) */
+  .horo-epingle{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:16px 18px;
+    border:1px solid var(--line);border-left:4px solid var(--sky-deep);border-radius:8px;
+    background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s ease,transform .15s ease;}
+  .horo-epingle:hover{border-color:var(--sky-deep);transform:translateY(-1px);}
+  .horo-epingle .horo-ico{font-size:28px;line-height:1;flex-shrink:0;}
+  .horo-epingle .horo-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .horo-epingle .horo-txt strong{font-weight:700;font-size:16.5px;}
+  .horo-epingle .horo-sous{color:var(--ink-soft);font-size:14px;}
+  .horo-epingle .horo-lire{margin-left:auto;flex-shrink:0;color:var(--sky-deep);font-weight:700;font-size:15px;white-space:nowrap;}
+  @media (max-width:520px){ .horo-epingle .horo-lire{display:none;} }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -532,6 +544,17 @@
 
   <div class="wrap">
     <a class="oc-prochain" id="oc-prochain-direct" href="direct.html" hidden></a>
+  </div>
+
+  <div class="wrap">
+    <a class="horo-epingle" href="horoscope.html">
+      <span class="horo-ico" aria-hidden="true">🔮</span>
+      <span class="horo-txt">
+        <strong>L'horoscope de la semaine</strong>
+        <span class="horo-sous">Votre semaine signe par signe, avec une touche châlonnaise.</span>
+      </span>
+      <span class="horo-lire">Lire&nbsp;→</span>
+    </a>
   </div>
 
   <section id="dernieres-actus" hidden>
