@@ -67,23 +67,48 @@
       + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m'
       + '&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset'
       + '&timezone=Europe%2FParis&forecast_days=1';
-    fetch(url).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if(!d || !d.current) return;
-      var c = d.current, dy = d.daily || {};
-      var code = (dy.weather_code && dy.weather_code[0] != null) ? dy.weather_code[0] : c.weather_code;
-      var cond = CODES[code] || '';
-      var items = ['<span class="it">Châlons-en-Champagne</span>'];
-      if(cond) items.push('<span class="it">' + cond + '</span>');
-      if(c.temperature_2m != null) items.push('<span class="it">Maintenant <b>' + deg(c.temperature_2m) + '</b>'
-        + (c.apparent_temperature != null ? ' (ressenti ' + deg(c.apparent_temperature) + ')' : '') + '</span>');
-      if(dy.temperature_2m_min && dy.temperature_2m_max)
-        items.push('<span class="it">Min ' + deg(dy.temperature_2m_min[0]) + ' / Max <b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
-      if(c.wind_speed_10m != null) items.push('<span class="it sec">Vent ' + Math.round(c.wind_speed_10m) + ' km/h</span>');
-      if(dy.sunrise && dy.sunset) items.push('<span class="it sec">Lever ' + hm(dy.sunrise[0]) + ' / Coucher ' + hm(dy.sunset[0]) + '</span>');
-      if(items.length < 2) return;
+    function lireMeteo(){
+      return fetch(url).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+    }
+    function lireVigilance(){
+      if(!BASE || !CLE) return Promise.resolve(null);
+      var H = { apikey: CLE, 'Content-Type': 'application/json' };
+      if(CLE.indexOf('eyJ') === 0) H.Authorization = 'Bearer ' + CLE;
+      return fetch(BASE + '/rest/v1/rpc/oc_vigilance_etat', { method: 'POST', headers: H, body: '{}' })
+        .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+    }
+
+    Promise.all([lireMeteo(), lireVigilance()]).then(function(res){
+      var d = res[0], vig = res[1];
+      var items = [];
+
+      // Vigilance Marne (orange/rouge) : recolore la bande, phénomène en tête
+      if(vig && Number(vig.couleur) >= 3){
+        band.classList.add(Number(vig.couleur) >= 4 ? 'vig-rouge' : 'vig-orange');
+        var lbl = band.querySelector('.meteo-label'); if(lbl) lbl.textContent = 'Vigilance';
+        var txt = (vig.niveau || '').toUpperCase() + (vig.phenomenes ? ' · ' + vig.phenomenes : '');
+        items.push('<span class="it vig">' + txt + '</span>');
+      }
+
+      // Météo du jour
+      if(d && d.current){
+        var c = d.current, dy = d.daily || {};
+        var code = (dy.weather_code && dy.weather_code[0] != null) ? dy.weather_code[0] : c.weather_code;
+        var cond = CODES[code] || '';
+        items.push('<span class="it sec">Châlons-en-Champagne</span>');
+        if(cond) items.push('<span class="it">' + cond + '</span>');
+        if(c.temperature_2m != null) items.push('<span class="it"><span class="lab">Maintenant </span><b>' + deg(c.temperature_2m) + '</b>'
+          + (c.apparent_temperature != null ? '<span class="sec"> (ressenti ' + deg(c.apparent_temperature) + ')</span>' : '') + '</span>');
+        if(dy.temperature_2m_min && dy.temperature_2m_max)
+          items.push('<span class="it sec2"><span class="lab">Min </span>' + deg(dy.temperature_2m_min[0]) + ' / <span class="lab">Max </span><b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
+        if(c.wind_speed_10m != null) items.push('<span class="it sec">Vent ' + Math.round(c.wind_speed_10m) + ' km/h</span>');
+        if(dy.sunrise && dy.sunset) items.push('<span class="it sec">Lever ' + hm(dy.sunrise[0]) + ' / Coucher ' + hm(dy.sunset[0]) + '</span>');
+      }
+
+      if(items.length < 1) return;   // ni météo ni vigilance : on laisse masqué
       mv.innerHTML = items.join('');
       band.hidden = false;
-    }).catch(function(){ /* météo indisponible : le bandeau reste masqué */ });
+    });
   }
 
   if(!avecTitres) return;        // pages "accroches seulement" : on s'arrête là
