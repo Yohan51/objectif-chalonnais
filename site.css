@@ -229,7 +229,7 @@ html:root{--bg:#FFFFFF;}
 /* ===== Bandeau défilant (ticker) — commun à toutes les pages ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .ticker{display:flex;align-items:stretch;background:#0F2230;color:#fff;overflow:hidden;height:40px;}
-.ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#C8231E;color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
+.ticker-label{flex:0 0 130px;box-sizing:border-box;display:flex;align-items:center;gap:7px;background:#C8231E;color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
 .ticker-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
 .ticker-track{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
 .ticker-move{display:inline-flex;white-space:nowrap;align-items:center;will-change:transform;animation:ticker 30s linear infinite;}
@@ -241,9 +241,9 @@ html:root{--bg:#FFFFFF;}
 @media (prefers-reduced-motion: reduce){ .ticker-move{animation:none;} }
 
 /* Bandeau météo statique (sous le ticker) — même habillage que le ticker */
-.meteo-bandeau{display:flex;align-items:stretch;background:#0F2230;color:#fff;overflow:hidden;min-height:40px;border-top:1px solid rgba(255,255,255,.12);}
+.meteo-bandeau{display:flex;align-items:stretch;background:#0F2230;color:#fff;overflow:hidden;min-height:40px;margin-top:5px;}
 .meteo-bandeau[hidden]{display:none;}
-.meteo-label{flex:0 0 auto;display:flex;align-items:center;background:#C8231E;color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
+.meteo-label{flex:0 0 130px;box-sizing:border-box;display:flex;align-items:center;background:#C8231E;color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 13px;}
 .meteo-contenu{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;overflow:hidden;padding:0 16px;
   font-family:var(--font-mono,'Inter',monospace);font-size:13.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#fff;}
 .meteo-contenu .it{white-space:nowrap;}
