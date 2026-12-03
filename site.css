@@ -240,6 +240,17 @@ html:root{--bg:#FFFFFF;}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){ .ticker-move{animation:none;} }
 
+/* Bandeau météo défilant (sous le ticker) — plus clair, texte en mono */
+.meteo-bandeau{display:flex;align-items:stretch;background:var(--surface,#fff);color:var(--ink,#14202A);overflow:hidden;height:34px;border-bottom:1px solid var(--line,#D7E3EA);}
+.meteo-bandeau[hidden]{display:none;}
+.meteo-label{flex:0 0 auto;display:flex;align-items:center;background:var(--sky-deep,#C8231E);color:#fff;font-family:var(--font-mono,'Inter',monospace);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:0 13px;}
+.meteo-track{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
+.meteo-move{display:inline-flex;white-space:nowrap;align-items:center;will-change:transform;animation:ticker 40s linear infinite;}
+.meteo-move .it{font-family:var(--font-mono,'Inter',monospace);font-size:12.5px;font-weight:500;padding:0 22px;position:relative;color:var(--ink,#14202A);text-transform:uppercase;letter-spacing:.04em;}
+.meteo-move .it::after{content:"\00B7";position:absolute;right:-2px;color:var(--sky-deep,#C8231E);font-weight:700;font-size:14px;top:50%;transform:translateY(-55%);}
+.meteo-move .it b{font-weight:700;color:var(--ink);}
+@media (prefers-reduced-motion: reduce){ .meteo-move{animation:none;} }
+
 
 /* =====================================================================
    Direction éditoriale « média en ligne » (toutes les pages)
