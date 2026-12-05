@@ -1,7 +1,13 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-04T22:56:08.550Z",
+ "maj": "2026-12-05T21:22:40.328Z",
  "videos": [
+  {
+   "id": "agqyzSsyHmE",
+   "titre": "🎅🏍️ Les Pères Noël Motards sont de sortie à Châlons.",
+   "date": "2026-12-05T14:29:49+00:00",
+   "court": true
+  },
   {
    "id": "ABqxDsjtdHI",
    "titre": "La magie de Noël s’installe à Châlons-en-Champagne",
@@ -73,11 +79,6 @@
    "id": "R_r-3L51BcM",
    "titre": "🇫🇷 SAINT-MARTIN-SUR-LE-PRÉ  L214 : UNE MOBILISATION DEVANT LA CENTRALE D’ACHAT LECLERC.",
    "date": "2026-11-20T15:39:52+00:00"
-  },
-  {
-   "id": "LY3dZV7GRZc",
-   "titre": "🇫🇷Reims 🥊 DE NETFLIX AU PREMIER COMBAT PROFESSIONNEL : LE PARCOURS DE THOMAS DACHER",
-   "date": "2026-11-17T12:12:12+00:00"
   }
  ]
 }
