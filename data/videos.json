@@ -1,7 +1,12 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-06T10:53:19.362Z",
+ "maj": "2026-12-06T18:59:01.981Z",
  "videos": [
+  {
+   "id": "r3FLyZOvw8A",
+   "titre": "🇫🇷 CHÂLONS  PIXIE CUIR : UN UNIVERS DE CRÉATIONS ARTISANALES À DÉCOUVRIR EN CENTRE-VILLE.",
+   "date": "2026-12-06T17:29:29+00:00"
+  },
   {
    "id": "Io9iLwal5AU",
    "titre": "Les Pères Noël Motards sont de sortie à Châlons. Le Clan des Motards de Châlons.",
@@ -73,12 +78,6 @@
    "id": "p1VzAq1HlDA",
    "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE🎤 KENDJI GIRAC ENFLAMME LA FOIRE DE CHÂLONS.",
    "date": "2026-12-01T11:36:54+00:00"
-  },
-  {
-   "id": "9PRCxWSnqe0",
-   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE 🎄 MARCHÉ DE NOËL : UNE INAUGURATION RYTHMÉE ET LUMINEUSE",
-   "date": "2026-11-29T13:27:21+00:00",
-   "court": true
   }
  ]
 }
