@@ -1,7 +1,27 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-05T21:22:40.328Z",
+ "maj": "2026-12-06T10:53:19.362Z",
  "videos": [
+  {
+   "id": "Io9iLwal5AU",
+   "titre": "Les Pères Noël Motards sont de sortie à Châlons. Le Clan des Motards de Châlons.",
+   "date": "2026-12-06T10:35:48+00:00"
+  },
+  {
+   "id": "vm6C0lpwdzg",
+   "titre": "🔴 EN DIRECT DE SAINT-MEMMIE 🎆 La magie de Noël illumine le ciel de Saint-Memmie.",
+   "date": "2026-12-06T08:45:19+00:00"
+  },
+  {
+   "id": "Q_Hyz_9Njmg",
+   "titre": "🇫🇷🏀 CHAMPAGNE BASKET : UNE BELLE VICTOIRE À COUBERTIN FACE À QUIMPER.",
+   "date": "2026-12-06T07:59:04+00:00"
+  },
+  {
+   "id": "0Gh-hdzNgt0",
+   "titre": "🇫🇷 CHÂLONS GRAND GALA DES FIGNOS : UN FEU D’ARTIFICE POUR ILLUMINER LA NUIT !",
+   "date": "2026-12-06T07:40:11+00:00"
+  },
   {
    "id": "agqyzSsyHmE",
    "titre": "🎅🏍️ Les Pères Noël Motards sont de sortie à Châlons.",
@@ -59,26 +79,6 @@
    "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE 🎄 MARCHÉ DE NOËL : UNE INAUGURATION RYTHMÉE ET LUMINEUSE",
    "date": "2026-11-29T13:27:21+00:00",
    "court": true
-  },
-  {
-   "id": "gaE3JuxBV4g",
-   "titre": "Saint-Memmie était à l'honneur avec l'inauguration de son nouveau stade de cyclo-cross.",
-   "date": "2026-11-28T18:03:04+00:00"
-  },
-  {
-   "id": "emM_4KZokYY",
-   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE🎄 PLACE FOCH : CHÂLONS LANCE LES FESTIVITÉS DE NOËL.",
-   "date": "2026-11-28T12:32:29+00:00"
-  },
-  {
-   "id": "3sqrvQ0e-7k",
-   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE – UN AUTOMNE AUX COULEURS ÉCLATANTES 🍁",
-   "date": "2026-11-22T20:29:52+00:00"
-  },
-  {
-   "id": "R_r-3L51BcM",
-   "titre": "🇫🇷 SAINT-MARTIN-SUR-LE-PRÉ  L214 : UNE MOBILISATION DEVANT LA CENTRALE D’ACHAT LECLERC.",
-   "date": "2026-11-20T15:39:52+00:00"
   }
  ]
 }
