@@ -24,10 +24,17 @@ const sbHeaders = {
 
 async function vigilanceMarne() {
   const url = 'https://public-api.meteofrance.fr/public/DPVigilance/v1/cartevigilance/encours';
-  let r;
+    let r;
   try {
-    r = await fetch(url, { headers: { apikey: MF_TOKEN, accept: 'application/json' } });
-  } catch (e) { stop('Météo-France injoignable : ' + e.message); }
+    r = await fetch(url, { headers: {
+      apikey: MF_TOKEN,
+      accept: 'application/json',
+      'User-Agent': 'ObjectifChalonnais-Vigilance/1.0'
+    } });
+  } catch (e) {
+    const cause = e && e.cause ? ((e.cause.code || '') + ' ' + (e.cause.message || e.cause)) : '';
+    stop('Météo-France injoignable : ' + e.message + (cause ? ' | cause: ' + cause : ''));
+  }
   if (!r.ok) stop('Météo-France a répondu ' + r.status + ' : ' + (await r.text().catch(() => '')).slice(0, 200));
 
   const data = await r.json();
