@@ -296,3 +296,14 @@ h1,h2,h3{ line-height:1.06 !important; }
 
 /* Harmonisation : métadonnées (dates, rubriques, intertitres, bandeau) en Inter */
 html:root{ --font-mono:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+/* --- Bande météo : une seule ligne sur mobile --- */
+@media (max-width:560px){
+  .meteo-contenu{flex-wrap:nowrap !important; overflow:hidden !important; font-size:12px;}
+  .meteo-contenu .sec, .meteo-contenu .lab{display:none !important;}
+  .meteo-contenu .it.sec + .it::before{display:none;}
+  .meteo-bandeau.vig-orange .meteo-contenu .it:not(.vig),
+  .meteo-bandeau.vig-rouge  .meteo-contenu .it:not(.vig){display:none !important;}
+}
+@media (max-width:400px){
+  .meteo-contenu .sec2{display:none !important;}
+}
