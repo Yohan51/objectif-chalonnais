@@ -1,8 +1,5 @@
 /* ============================================================
-   Bandeau défilant (ticker) — L'Objectif Châlonnais
-   - Accueil : accroches + derniers titres d'articles (en direct).
-   - Autres pages : accroches seulement si <div id="ticker" data-titres="non">.
-   - Remplit #ticker-move (doublé = boucle sans couture), vitesse constante.
+   Bandeau défilant (ticker) + bande météo — L'Objectif Châlonnais
    ============================================================ */
 (function(){
   var track  = document.getElementById('ticker-move');
@@ -39,10 +36,10 @@
     });
   }
 
-  construire(null);              // accroches tout de suite
-  meteoBandeau();                // bandeau météo (indépendant), sous le ticker
+  construire(null);
+  meteoBandeau();
 
-  // ---------- Bandeau météo du jour (Open-Meteo, sans clé) ----------
+  // ---------- Bande météo du jour (Open-Meteo) + vigilance ----------
   function meteoBandeau(){
     if(!ticker || !ticker.parentNode) return;
     if(document.getElementById('meteo-bandeau')) return;
@@ -82,7 +79,6 @@
       var d = res[0], vig = res[1];
       var items = [];
 
-      // Vigilance Marne (orange/rouge) : recolore la bande, phénomène en tête
       if(vig && Number(vig.couleur) >= 3){
         band.classList.add(Number(vig.couleur) >= 4 ? 'vig-rouge' : 'vig-orange');
         var lbl = band.querySelector('.meteo-label'); if(lbl) lbl.textContent = 'Vigilance';
@@ -90,28 +86,27 @@
         items.push('<span class="it vig">' + txt + '</span>');
       }
 
-      // Météo du jour
       if(d && d.current){
         var c = d.current, dy = d.daily || {};
         var code = (dy.weather_code && dy.weather_code[0] != null) ? dy.weather_code[0] : c.weather_code;
         var cond = CODES[code] || '';
-        items.push('<span class="it">Châlons-en-Champagne</span>');
+        items.push('<span class="it sec">Châlons-en-Champagne</span>');
         if(cond) items.push('<span class="it">' + cond + '</span>');
-        if(c.temperature_2m != null) items.push('<span class="it">Maintenant <b>' + deg(c.temperature_2m) + '</b>'
-          + (c.apparent_temperature != null ? ' (ressenti ' + deg(c.apparent_temperature) + ')' : '') + '</span>');
+        if(c.temperature_2m != null) items.push('<span class="it"><span class="lab">Maintenant </span><b>' + deg(c.temperature_2m) + '</b>'
+          + (c.apparent_temperature != null ? '<span class="sec"> (ressenti ' + deg(c.apparent_temperature) + ')</span>' : '') + '</span>');
         if(dy.temperature_2m_min && dy.temperature_2m_max)
-          items.push('<span class="it">Min ' + deg(dy.temperature_2m_min[0]) + ' / Max <b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
+          items.push('<span class="it sec2"><span class="lab">Min </span>' + deg(dy.temperature_2m_min[0]) + ' / <span class="lab">Max </span><b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
         if(c.wind_speed_10m != null) items.push('<span class="it sec">Vent ' + Math.round(c.wind_speed_10m) + ' km/h</span>');
         if(dy.sunrise && dy.sunset) items.push('<span class="it sec">Lever ' + hm(dy.sunrise[0]) + ' / Coucher ' + hm(dy.sunset[0]) + '</span>');
       }
 
-      if(items.length < 1) return;   // ni météo ni vigilance : on laisse masqué
+      if(items.length < 1) return;
       mv.innerHTML = items.join('');
       band.hidden = false;
     });
   }
 
-  if(!avecTitres) return;        // pages "accroches seulement" : on s'arrête là
+  if(!avecTitres) return;
 
   function derniersTitres(){
     if(window.OCActus && OCActus.configure) return OCActus.liste({ limite: 6 }).catch(function(){ return null; });
