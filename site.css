@@ -250,17 +250,9 @@ html:root{--bg:#FFFFFF;}
 .meteo-contenu .it + .it::before{content:"\00B7";color:var(--sky-deep,#C8231E);font-weight:700;font-size:15px;margin:0 12px;}
 .meteo-contenu b{font-weight:700;color:#fff;}
 @media (max-width:560px){
-  /* une seule ligne : on masque la ville, le ressenti, le vent, le soleil
-     et les mots « Maintenant / Min / Max » pour garder l'essentiel */
-  .meteo-contenu .sec, .meteo-contenu .lab{display:none;}
-  .meteo-contenu{font-size:12px;}
-  .meteo-contenu .it + .it::before{margin:0 8px;font-size:13px;}
-  /* pas de séparateur orphelin devant le 1er élément visible (ville masquée) */
-  .meteo-contenu .it.sec + .it::before{display:none;}
-}
-@media (max-width:400px){
-  /* écrans très étroits : condition + température seulement */
-  .meteo-contenu .sec2{display:none;}
+  .meteo-bandeau{min-height:40px;}
+  .meteo-contenu{flex-wrap:wrap;overflow:visible;padding:7px 16px;row-gap:3px;}
+  .meteo-contenu .sec{display:none;}
 }
 /* Vigilance Marne : la bande météo change de couleur */
 .meteo-bandeau.vig-orange{background:#B5520F;}

@@ -95,12 +95,12 @@
         var c = d.current, dy = d.daily || {};
         var code = (dy.weather_code && dy.weather_code[0] != null) ? dy.weather_code[0] : c.weather_code;
         var cond = CODES[code] || '';
-        items.push('<span class="it sec">Châlons-en-Champagne</span>');
+        items.push('<span class="it">Châlons-en-Champagne</span>');
         if(cond) items.push('<span class="it">' + cond + '</span>');
-        if(c.temperature_2m != null) items.push('<span class="it"><span class="lab">Maintenant </span><b>' + deg(c.temperature_2m) + '</b>'
-          + (c.apparent_temperature != null ? '<span class="sec"> (ressenti ' + deg(c.apparent_temperature) + ')</span>' : '') + '</span>');
+        if(c.temperature_2m != null) items.push('<span class="it">Maintenant <b>' + deg(c.temperature_2m) + '</b>'
+          + (c.apparent_temperature != null ? ' (ressenti ' + deg(c.apparent_temperature) + ')' : '') + '</span>');
         if(dy.temperature_2m_min && dy.temperature_2m_max)
-          items.push('<span class="it sec2"><span class="lab">Min </span>' + deg(dy.temperature_2m_min[0]) + ' / <span class="lab">Max </span><b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
+          items.push('<span class="it">Min ' + deg(dy.temperature_2m_min[0]) + ' / Max <b>' + deg(dy.temperature_2m_max[0]) + '</b></span>');
         if(c.wind_speed_10m != null) items.push('<span class="it sec">Vent ' + Math.round(c.wind_speed_10m) + ' km/h</span>');
         if(dy.sunrise && dy.sunset) items.push('<span class="it sec">Lever ' + hm(dy.sunrise[0]) + ' / Coucher ' + hm(dy.sunset[0]) + '</span>');
       }
