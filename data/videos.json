@@ -1,7 +1,18 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-09T05:06:03.592Z",
+ "maj": "2026-12-09T18:54:19.266Z",
  "videos": [
+  {
+   "id": "9RXWL41Svhk",
+   "titre": "🎓 Les Gadz’Arts défilent dans les rues de Châlons-en-Champagne",
+   "date": "2026-12-09T17:20:43+00:00",
+   "court": true
+  },
+  {
+   "id": "OoMx3KptWjg",
+   "titre": "🔴 LES GADZARTS ENVAHISSENT LES RUES DE CHÂLONS ! LE DÉFILÉ COMPLET AVANT LE GRAND BAL DES FIGNIOS.",
+   "date": "2026-12-09T09:12:40+00:00"
+  },
   {
    "id": "MnEYo6eijYs",
    "titre": "🤸‍♀️ GALA DES VAILLANTES DE LA MARNE : RETOUR EN VIDÉO SUR LA PREMIÈRE PARTIE DU SPECTACLE.",
@@ -68,16 +79,6 @@
    "id": "qKQECWTBRQI",
    "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE🏺 ANTIQUITÉS ET BROCANTE : UNE BOUTIQUE ÉPHÉMÈRE OUVRE RUE DES LOMBARDS.",
    "date": "2026-12-01T12:14:31+00:00"
-  },
-  {
-   "id": "JG1KJ04Rnhk",
-   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE 🎤 KENDJI GIRAC ENFLAMME LA FOIRE DE CHÂLONS.",
-   "date": "2026-12-01T12:00:17+00:00"
-  },
-  {
-   "id": "MGQfmnYPbJ8",
-   "titre": "🎤🔥 DADJU & GIMS À LA FOIRE DE CHÂLONS !Deux stars, une scène, une ambiance exceptionnelle 🔥",
-   "date": "2026-12-01T11:42:07+00:00"
   }
  ]
 }
