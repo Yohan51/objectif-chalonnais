@@ -1,7 +1,12 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-11T01:19:04.435Z",
+ "maj": "2026-12-11T16:45:27.291Z",
  "videos": [
+  {
+   "id": "gx1IBuxZI3w",
+   "titre": "🇫🇷 Le conseil municipal de la Ville de Châlons-en-Champagne Suivez la séance en direct.",
+   "date": "2026-12-11T11:20:42+00:00"
+  },
   {
    "id": "kvyscC3w2-o",
    "titre": "🔥 GIMS À LA FOIRE DE CHÂLONS 🎤",
@@ -73,12 +78,6 @@
    "id": "E32tsYnfxzA",
    "titre": "🔴 VATRY : LES ÉLUS VOTENT À L’UNANIMITÉ LA FIN DE L’ACTIVITÉ COMMERCIALE DE L’AÉROPORT",
    "date": "2026-12-04T17:09:55+00:00"
-  },
-  {
-   "id": "ArisguAVBks",
-   "titre": "🇫🇷 Les sapeurs-pompiers de Châlons mobilisés devant la préfecture",
-   "date": "2026-12-04T16:52:03+00:00",
-   "court": true
   }
  ]
 }
