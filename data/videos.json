@@ -1,7 +1,17 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-13T00:32:14.081Z",
+ "maj": "2026-12-14T04:44:48.803Z",
  "videos": [
+  {
+   "id": "Vyuu-NgXvpo",
+   "titre": "🔴 CHÂLONS : INAUGURATION DU PÔLE SANTÉ ALLIÉS-PLAISANCE",
+   "date": "2026-12-13T21:13:40+00:00"
+  },
+  {
+   "id": "F8EkoE3IFmU",
+   "titre": "🇫🇷 Châlons 🎶 VIRTUÔSES ET COMP’ANIM’ EN DÉAMBULATION DANS LE CENTRE-VILLE.",
+   "date": "2026-12-13T20:48:09+00:00"
+  },
   {
    "id": "5_vgrj7cJow",
    "titre": "🔴 INAUGURATION DU PÔLE SANTÉ ALLIÉS-PLAISANCE DE CHÂLONS-EN-CHAMPAGNE",
@@ -67,17 +77,6 @@
    "id": "0Gh-hdzNgt0",
    "titre": "🇫🇷 CHÂLONS GRAND GALA DES FIGNOS : UN FEU D’ARTIFICE POUR ILLUMINER LA NUIT !",
    "date": "2026-12-06T07:40:11+00:00"
-  },
-  {
-   "id": "agqyzSsyHmE",
-   "titre": "🎅🏍️ Les Pères Noël Motards sont de sortie à Châlons.",
-   "date": "2026-12-05T14:29:49+00:00",
-   "court": true
-  },
-  {
-   "id": "ABqxDsjtdHI",
-   "titre": "La magie de Noël s’installe à Châlons-en-Champagne",
-   "date": "2026-12-04T17:43:39+00:00"
   }
  ]
 }
