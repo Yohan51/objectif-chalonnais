@@ -1,0 +1,21 @@
+name: Rappel agenda du vendredi
+
+on:
+  schedule:
+    - cron: '9 11 * * 5'
+  workflow_dispatch:
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Envoyer le rappel du vendredi
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          OC_MOD_CODE: ${{ secrets.OC_MOD_CODE }}
+        run: node scripts/agenda-vendredi.mjs
