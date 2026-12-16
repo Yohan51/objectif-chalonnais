@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://lobjectifchalonnais.fr/infos-utiles.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Infos utiles à Châlons — L'Objectif Châlonnais</title>
+<meta name="description" content="Les repères pratiques du quotidien à Châlons-en-Champagne : jours du marché, numéros d'urgence, mairie, Agglo et déchèterie.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="L'Objectif Châlonnais">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Infos utiles à Châlons — L'Objectif Châlonnais">
+<meta property="og:description" content="Marché, numéros d'urgence, mairie, Agglo, déchèterie : les repères pratiques du quotidien à Châlons.">
+<meta property="og:url" content="https://lobjectifchalonnais.fr/infos-utiles.html">
+<meta property="og:image" content="https://lobjectifchalonnais.fr/icons/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="site.css?v=34">
+<script src="theme.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FBFAF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L'Objectif">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<style>
+  :root{
+    --bg:#F4F8FA; --surface:#FFFFFF; --ink:#183140; --ink-soft:#4B6372; --line:#D7E3EA;
+    --sky:#9FD8F5; --sky-deep:#2E97C7; --tile:#E3EDF2; --accent:#E8A33D; --accent-bg:#FFF4DE;
+    --font-display:'Baloo 2','Nunito',system-ui,sans-serif;
+    --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F2230; --surface:#183140; --ink:#EAF4F9; --ink-soft:#A9C2D0; --line:#2B4A5E; --sky-deep:#6CC1EA; --tile:#1D3A4C;
+      --accent:#F2C76B; --accent-bg:#3A2E12; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F2230; --surface:#183140; --ink:#EAF4F9; --ink-soft:#A9C2D0; --line:#2B4A5E; --sky-deep:#6CC1EA; --tile:#1D3A4C;
+    --accent:#F2C76B; --accent-bg:#3A2E12; color-scheme:dark;
+  }
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html,body{margin:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;}
+  a{color:var(--sky-deep);}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:3px;}
+  .wrap{max-width:900px;margin:0 auto;padding-inline:20px;padding-block:0 64px;}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.12;text-wrap:balance;margin:0;}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-deep);margin:0;}
+  .page-head{padding-block:40px 18px;}
+  .page-head h1{font-size:clamp(34px,5.4vw,54px);font-weight:800;margin-top:8px;}
+  .page-head p{color:var(--ink-soft);max-width:60ch;margin:10px 0 0;}
+  .mini{font:inherit;font-weight:800;font-size:13.5px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+  .mini:hover{border-color:var(--sky-deep);}
+
+  .iu-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px;}
+  .iu-card h2{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;}
+  .iu-sub{color:var(--ink-soft);margin:4px 0 0;}
+  .iu-jours{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;max-width:340px;}
+  .iu-jours li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;}
+  .iu-jours li b{font-family:var(--font-display);}
+  .iu-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .iu-nums{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+  .iu-num{display:flex;flex-direction:column;gap:2px;background:var(--tile);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);}
+  .iu-num:hover{outline:2px solid var(--sky);}
+  .iu-num .n{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--sky-deep);}
+  .iu-num .l{font-size:13px;color:var(--ink-soft);line-height:1.3;}
+  .iu-contact{display:grid;gap:3px;margin-top:6px;font-size:15px;}
+  .iu-contact .nom{font-family:var(--font-display);font-weight:800;font-size:17px;margin-top:12px;}
+  .iu-note{color:var(--ink-soft);font-size:13.5px;margin-top:8px;}
+  .iu-pied{color:var(--ink-soft);font-size:13.5px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px;}
+</style>
+</head>
+<body>
+
+<nav class="oc-nav" aria-label="Navigation principale">
+  <a class="oc-nav-logo" href="index.html"><img src="logo.png" alt="L'Objectif Châlonnais — accueil"></a>
+  <div class="oc-nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="actus.html">Actus</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="direct.html">Direct</a>
+    <a href="jeux.html">Jeux</a>
+    <a href="bons-plans.html">Bons plans</a>
+    <a href="infos-utiles.html" aria-current="page">Infos utiles</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="quiz.html">Quiz</a>
+  </div>
+</nav>
+
+<div class="ticker" id="ticker" data-titres="non" aria-label="L'Objectif Châlonnais">
+  <div class="ticker-label">L'Objectif</div>
+  <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
+</div>
+
+<main class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Infos utiles</p>
+    <h1>Les infos utiles à Châlons</h1>
+    <p>Les repères pratiques du quotidien : le marché, les numéros d'urgence et les services de la ville. Vérifiés auprès des sources officielles.</p>
+  </header>
+
+  <!-- MARCHÉ -->
+  <section class="iu-card" aria-labelledby="t-marche">
+    <h2 id="t-marche">🧺 Le marché couvert</h2>
+    <p class="iu-sub">Halle du Marché — place du Marché aux Fleurs</p>
+    <ul class="iu-jours">
+      <li><span>Mercredi</span><b>7h – 13h</b></li>
+      <li><span>Samedi</span><b>7h – 13h</b></li>
+      <li><span>Dimanche</span><b>7h – 12h30</b></li>
+    </ul>
+    <div class="iu-actions">
+      <a class="mini" href="https://www.google.com/maps/search/?api=1&query=Halle%20du%20March%C3%A9%2C%20Ch%C3%A2lons-en-Champagne" target="_blank" rel="noopener">📍 Y aller</a>
+      <a class="mini" href="https://www.chalons-tourisme.com" target="_blank" rel="noopener">Source : Office de tourisme ↗</a>
+    </div>
+  </section>
+
+  <!-- URGENCES -->
+  <section class="iu-card" aria-labelledby="t-urg">
+    <h2 id="t-urg">🚨 Urgences</h2>
+    <ul class="iu-nums">
+      <a class="iu-num" href="tel:15"><span class="n">15</span><span class="l">SAMU — urgence médicale</span></a>
+      <a class="iu-num" href="tel:17"><span class="n">17</span><span class="l">Police secours</span></a>
+      <a class="iu-num" href="tel:18"><span class="n">18</span><span class="l">Pompiers</span></a>
+      <a class="iu-num" href="tel:112"><span class="n">112</span><span class="l">Urgences (n° européen)</span></a>
+      <a class="iu-num" href="tel:114"><span class="n">114</span><span class="l">Urgences par SMS (sourds & malentendants)</span></a>
+    </ul>
+  </section>
+
+  <!-- SANTÉ -->
+  <section class="iu-card" aria-labelledby="t-sante">
+    <h2 id="t-sante">💊 Santé — soirs & week-ends</h2>
+    <ul class="iu-nums">
+      <a class="iu-num" href="tel:116117"><span class="n">116 117</span><span class="l">Médecin de garde (soir, week-end, jours fériés)</span></a>
+      <a class="iu-num" href="tel:3237"><span class="n">3237</span><span class="l">Pharmacie de garde (service payant)</span></a>
+    </ul>
+    <p class="iu-note">En cas d'urgence vitale, composez le 15.</p>
+  </section>
+
+  <!-- ÉCOUTE -->
+  <section class="iu-card" aria-labelledby="t-ecoute">
+    <h2 id="t-ecoute">🫂 Écoute & soutien</h2>
+    <ul class="iu-nums">
+      <a class="iu-num" href="tel:115"><span class="n">115</span><span class="l">Sans-abri (Samu social)</span></a>
+      <a class="iu-num" href="tel:119"><span class="n">119</span><span class="l">Enfance en danger</span></a>
+      <a class="iu-num" href="tel:3919"><span class="n">3919</span><span class="l">Violences conjugales</span></a>
+      <a class="iu-num" href="tel:3114"><span class="n">3114</span><span class="l">Souffrance & prévention du suicide</span></a>
+      <a class="iu-num" href="tel:116000"><span class="n">116 000</span><span class="l">Enfants disparus</span></a>
+    </ul>
+  </section>
+
+  <!-- MAIRIE & AGGLO -->
+  <section class="iu-card" aria-labelledby="t-mairie">
+    <h2 id="t-mairie">🏛️ Mairie & Agglo</h2>
+    <div class="iu-contact">
+      <span class="nom">Mairie de Châlons-en-Champagne</span>
+      <span>Place du Maréchal-Foch</span>
+      <span>Tél. <a href="tel:0326693838">03 26 69 38 38</a> · <a href="https://www.chalonsenchampagne.fr" target="_blank"
