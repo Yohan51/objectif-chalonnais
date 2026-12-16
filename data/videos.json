@@ -1,7 +1,28 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-14T21:42:12.709Z",
+ "maj": "2026-12-16T18:13:52.392Z",
  "videos": [
+  {
+   "id": "K4lrq2nnOpw",
+   "titre": "💃 ESPACE SOLANA : LA DANSE POUR ROMPRE L’ISOLEMENT ET CRÉER DU LIEN",
+   "date": "2026-12-16T08:34:35+00:00",
+   "court": true
+  },
+  {
+   "id": "OgZdMuer8iM",
+   "titre": "🇫🇷🔥⚔️ ICI, C’EST CHÂLONS LES GAULOIS FRAPPENT FORT ⚔️🔥",
+   "date": "2026-12-15T21:51:02+00:00"
+  },
+  {
+   "id": "60Y8WMYpPGI",
+   "titre": "🔴 🇫🇷 EN DIRECT DE CHÂLONS-EN-CHAMPAGNE : LA SOUPE DES CHEFS AU PROFIT DE LA RECHERCHE SUR ALZHEIMER",
+   "date": "2026-12-15T21:36:41+00:00"
+  },
+  {
+   "id": "97ZipyhPbQQ",
+   "titre": "La Communauté portugaise de Châlons accueille la Pastorale des migrants.",
+   "date": "2026-12-15T21:02:13+00:00"
+  },
   {
    "id": "ygnY8UF2BtU",
    "titre": "🎥 RESTAURATION DU RETABLE DE L’ÉGLISE SAINT-ALPIN : 4 250 € REMIS POUR LE PATRIMOINE CHALONNAIS",
@@ -57,26 +78,6 @@
    "id": "OoMx3KptWjg",
    "titre": "🔴 LES GADZARTS ENVAHISSENT LES RUES DE CHÂLONS ! LE DÉFILÉ COMPLET AVANT LE GRAND BAL DES FIGNIOS.",
    "date": "2026-12-09T09:12:40+00:00"
-  },
-  {
-   "id": "MnEYo6eijYs",
-   "titre": "🤸‍♀️ GALA DES VAILLANTES DE LA MARNE : RETOUR EN VIDÉO SUR LA PREMIÈRE PARTIE DU SPECTACLE.",
-   "date": "2026-12-08T21:15:29+00:00"
-  },
-  {
-   "id": "r3FLyZOvw8A",
-   "titre": "🇫🇷 CHÂLONS  PIXIE CUIR : UN UNIVERS DE CRÉATIONS ARTISANALES À DÉCOUVRIR EN CENTRE-VILLE.",
-   "date": "2026-12-06T17:29:29+00:00"
-  },
-  {
-   "id": "Io9iLwal5AU",
-   "titre": "Les Pères Noël Motards sont de sortie à Châlons. Le Clan des Motards de Châlons.",
-   "date": "2026-12-06T10:35:48+00:00"
-  },
-  {
-   "id": "vm6C0lpwdzg",
-   "titre": "🔴 EN DIRECT DE SAINT-MEMMIE 🎆 La magie de Noël illumine le ciel de Saint-Memmie.",
-   "date": "2026-12-06T08:45:19+00:00"
   }
  ]
 }
