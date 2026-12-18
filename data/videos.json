@@ -1,7 +1,12 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-18T00:55:22.418Z",
+ "maj": "2026-12-18T17:53:21.269Z",
  "videos": [
+  {
+   "id": "X7aNW0KbmSc",
+   "titre": "Sans titre 31",
+   "date": "2026-12-18T14:00:12+00:00"
+  },
   {
    "id": "Hey78vNx1CE",
    "titre": "Le Conseil Communautaire de Châlons Agglo se réunit ce soir.Vous ne pouvez pas être présent ?",
@@ -72,12 +77,6 @@
    "id": "g8tAZJ1DHc0",
    "titre": "🎤🔥 LES BOYS BANDS À LA FOIRE DE CHÂLONS 2023 !Frank Delay (2Be3) et Worlds Apart.",
    "date": "2026-12-10T13:47:51+00:00"
-  },
-  {
-   "id": "9RXWL41Svhk",
-   "titre": "🎓 Les Gadz’Arts défilent dans les rues de Châlons-en-Champagne",
-   "date": "2026-12-09T17:20:43+00:00",
-   "court": true
   }
  ]
 }
