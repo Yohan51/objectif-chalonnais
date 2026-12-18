@@ -1,7 +1,12 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-16T18:13:52.392Z",
+ "maj": "2026-12-18T00:55:22.418Z",
  "videos": [
+  {
+   "id": "Hey78vNx1CE",
+   "titre": "Le Conseil Communautaire de Châlons Agglo se réunit ce soir.Vous ne pouvez pas être présent ?",
+   "date": "2026-12-18T00:00:12+00:00"
+  },
   {
    "id": "K4lrq2nnOpw",
    "titre": "💃 ESPACE SOLANA : LA DANSE POUR ROMPRE L’ISOLEMENT ET CRÉER DU LIEN",
@@ -73,11 +78,6 @@
    "titre": "🎓 Les Gadz’Arts défilent dans les rues de Châlons-en-Champagne",
    "date": "2026-12-09T17:20:43+00:00",
    "court": true
-  },
-  {
-   "id": "OoMx3KptWjg",
-   "titre": "🔴 LES GADZARTS ENVAHISSENT LES RUES DE CHÂLONS ! LE DÉFILÉ COMPLET AVANT LE GRAND BAL DES FIGNIOS.",
-   "date": "2026-12-09T09:12:40+00:00"
   }
  ]
 }
