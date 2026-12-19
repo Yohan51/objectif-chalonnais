@@ -1,7 +1,19 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-18T17:53:21.269Z",
+ "maj": "2026-12-19T11:17:49.936Z",
  "videos": [
+  {
+   "id": "5cGER7Rb9Ls",
+   "titre": "🇫🇷 ROND-POINT DE POGNY – MOBILISATION DES AGRICULTEURS",
+   "date": "2026-12-19T09:17:55+00:00",
+   "court": true
+  },
+  {
+   "id": "5Lwse2pcjG4",
+   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE🎄✨ RETOUR EN IMAGES SUR LE CONCOURS DU PULL DE NOËL",
+   "date": "2026-12-19T09:15:25+00:00",
+   "court": true
+  },
   {
    "id": "X7aNW0KbmSc",
    "titre": "Sans titre 31",
@@ -67,16 +79,6 @@
    "id": "kvyscC3w2-o",
    "titre": "🔥 GIMS À LA FOIRE DE CHÂLONS 🎤",
    "date": "2026-12-10T15:10:36+00:00"
-  },
-  {
-   "id": "CVbNljTRY8A",
-   "titre": "🇫🇷 Châlons-en-Champagne 🎤 Retour en images sur le passage des Forbans à la Foire de Châlons",
-   "date": "2026-12-10T14:29:34+00:00"
-  },
-  {
-   "id": "g8tAZJ1DHc0",
-   "titre": "🎤🔥 LES BOYS BANDS À LA FOIRE DE CHÂLONS 2023 !Frank Delay (2Be3) et Worlds Apart.",
-   "date": "2026-12-10T13:47:51+00:00"
   }
  ]
 }
