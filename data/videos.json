@@ -1,7 +1,13 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-19T22:32:08.626Z",
+ "maj": "2026-12-20T17:37:44.054Z",
  "videos": [
+  {
+   "id": "pcvGo2GLXPA",
+   "titre": "✨ LA COLLÉGIALE NOTRE-DAME-EN-VAUX S’ILLUMINE À CHÂLONS-EN-CHAMPAGNE",
+   "date": "2026-12-20T15:25:51+00:00",
+   "court": true
+  },
   {
    "id": "8WfIljqw00s",
    "titre": "Benoist Apparu, maire de Châlons-en-Champagne, pour notre interview annuelle 🔴 EN DIRECT",
@@ -74,11 +80,6 @@
    "id": "5_vgrj7cJow",
    "titre": "🔴 INAUGURATION DU PÔLE SANTÉ ALLIÉS-PLAISANCE DE CHÂLONS-EN-CHAMPAGNE",
    "date": "2026-12-12T10:49:37+00:00"
-  },
-  {
-   "id": "gx1IBuxZI3w",
-   "titre": "🇫🇷 Le conseil municipal de la Ville de Châlons-en-Champagne Suivez la séance en direct.",
-   "date": "2026-12-11T11:20:42+00:00"
   }
  ]
 }
