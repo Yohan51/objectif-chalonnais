@@ -1,7 +1,12 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-20T17:37:44.054Z",
+ "maj": "2026-12-21T10:58:48.139Z",
  "videos": [
+  {
+   "id": "MwHrPTBmTOk",
+   "titre": "Les agriculteurs se mobilisent contre l'’écotaxe poids lourds porté par la Région Grand Est.",
+   "date": "2026-12-21T10:28:54+00:00"
+  },
   {
    "id": "pcvGo2GLXPA",
    "titre": "✨ LA COLLÉGIALE NOTRE-DAME-EN-VAUX S’ILLUMINE À CHÂLONS-EN-CHAMPAGNE",
@@ -75,11 +80,6 @@
    "id": "F8EkoE3IFmU",
    "titre": "🇫🇷 Châlons 🎶 VIRTUÔSES ET COMP’ANIM’ EN DÉAMBULATION DANS LE CENTRE-VILLE.",
    "date": "2026-12-13T20:48:09+00:00"
-  },
-  {
-   "id": "5_vgrj7cJow",
-   "titre": "🔴 INAUGURATION DU PÔLE SANTÉ ALLIÉS-PLAISANCE DE CHÂLONS-EN-CHAMPAGNE",
-   "date": "2026-12-12T10:49:37+00:00"
   }
  ]
 }
