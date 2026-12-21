@@ -1,7 +1,23 @@
 {
  "chaine": "UC3ehDb-pE4B8E-xOiPD76XQ",
- "maj": "2026-12-21T10:58:48.139Z",
+ "maj": "2026-12-21T20:05:46.687Z",
  "videos": [
+  {
+   "id": "k1aRyaxQ09s",
+   "titre": "🎅 LA DESCENTE DU PÈRE NOËL PLACE FOCH",
+   "date": "2026-12-21T19:50:54+00:00"
+  },
+  {
+   "id": "0yj-BSVb1is",
+   "titre": "🚜 LES AGRICULTEURS EN ROUTE VERS L’HÔTEL DE RÉGION",
+   "date": "2026-12-21T14:50:55+00:00"
+  },
+  {
+   "id": "E0QXsjrgk-U",
+   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE – « MAMAN SORT CE SOIR » : UNE SOIRÉE 100 % FILLES AU BUREAU 💃🔥",
+   "date": "2026-12-21T12:04:03+00:00",
+   "court": true
+  },
   {
    "id": "MwHrPTBmTOk",
    "titre": "Les agriculteurs se mobilisent contre l'’écotaxe poids lourds porté par la Région Grand Est.",
@@ -65,21 +81,6 @@
    "id": "ygnY8UF2BtU",
    "titre": "🎥 RESTAURATION DU RETABLE DE L’ÉGLISE SAINT-ALPIN : 4 250 € REMIS POUR LE PATRIMOINE CHALONNAIS",
    "date": "2026-12-14T10:26:22+00:00"
-  },
-  {
-   "id": "zbtLeCndTZc",
-   "titre": "🇫🇷 CHÂLONS-EN-CHAMPAGNE 🎄 À LA DÉCOUVERTE DES CRÈCHES DES AMÉRIQUES À L'ÉGLISE SAINT-ALPIN",
-   "date": "2026-12-14T09:43:53+00:00"
-  },
-  {
-   "id": "Vyuu-NgXvpo",
-   "titre": "🔴 CHÂLONS : INAUGURATION DU PÔLE SANTÉ ALLIÉS-PLAISANCE",
-   "date": "2026-12-13T21:13:40+00:00"
-  },
-  {
-   "id": "F8EkoE3IFmU",
-   "titre": "🇫🇷 Châlons 🎶 VIRTUÔSES ET COMP’ANIM’ EN DÉAMBULATION DANS LE CENTRE-VILLE.",
-   "date": "2026-12-13T20:48:09+00:00"
   }
  ]
 }
