@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lobjectifchalonnais.fr/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://lobjectifchalonnais.fr/actus.html</loc><lastmod>2026-12-26</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://lobjectifchalonnais.fr/a/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lobjectifchalonnais.fr/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://lobjectifchalonnais.fr/actus.html</loc><lastmod>2026-12-27</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://lobjectifchalonnais.fr/a/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://lobjectifchalonnais.fr/agenda.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://lobjectifchalonnais.fr/direct.html</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://lobjectifchalonnais.fr/jeux.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -14,6 +14,8 @@
   <url><loc>https://lobjectifchalonnais.fr/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.1</priority></url>
   <url><loc>https://lobjectifchalonnais.fr/confidentialite.html</loc><changefreq>yearly</changefreq><priority>0.1</priority></url>
   <url><loc>https://lobjectifchalonnais.fr/installer.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://lobjectifchalonnais.fr/a/fagnieres-feuillette-une-cave-a-vin-et-de-nouveaux-restaurants-dans-les-anciens.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lobjectifchalonnais.fr/a/fagnieres-le-nouvel-hotel-b-b-ouvre-ses-reservations.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://lobjectifchalonnais.fr/a/chalons-en-champagne-bioxa-demenage-sur-la-rivr-gauche.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://lobjectifchalonnais.fr/a/chalons-en-champagne-l-ancien-hotel-des-postes-accueille-desormais-arbellia-appa.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://lobjectifchalonnais.fr/a/chalons-en-champagne-le-pere-noel-a-fait-vibrer-une-place-foch-noire-de-monde.html</loc><lastmod>2026-12-26</lastmod></url>
