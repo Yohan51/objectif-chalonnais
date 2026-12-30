@@ -143,7 +143,7 @@
       </ul>
     </div>
     <div class="chiffres">
-      <div class="chiffre"><b>164 000</b><span>abonnés sur notre page Facebook</span></div>
+      <div class="chiffre"><b data-fb>164 000</b><span>abonnés sur notre page Facebook</span></div>
       <div class="chiffre"><b>100 %</b><span>local : Châlons-en-Champagne et alentours</span></div>
       <div class="chiffre"><b>🔔</b><span>des alertes directement sur les téléphones de nos lecteurs</span></div>
       <div class="chiffre"><b>Asso</b><span>loi 1901, portée par des bénévoles passionnés</span></div>
@@ -237,5 +237,19 @@
 </script>
 <script src="chat.js"></script>
 <script src="bandeau.js"></script>
+<script>
+(function(){
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  var cfg = window.OC_CONFIG || {};
+  var BASE = (cfg.supabaseUrl||'').replace(/\/+$/,''), CLE = cfg.supabaseCle||'';
+  if(!BASE || !CLE) return;
+  var H = { apikey: CLE, "Content-Type":"application/json" };
+  if(CLE.indexOf("eyJ")===0) H.Authorization = "Bearer " + CLE;
+  fetch(BASE+"/rest/v1/rpc/oc_reglage", { method:"POST", headers:H, body: JSON.stringify({ p_cle:"abonnes_facebook" }) })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(v){ var n = parseInt(String(v==null?"":v).replace(/[^\d]/g,""), 10); if(n>0){ document.querySelectorAll("[data-fb]").forEach(function(el){ el.textContent = fmt(n); }); } })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
