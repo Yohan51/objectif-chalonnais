@@ -1135,6 +1135,10 @@
           <label for="d-photo-website">Site web</label>
           <input id="d-photo-website" type="text" tabindex="-1" autocomplete="off">
         </div>
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--encre-soft);margin:2px 0 10px;cursor:pointer;">
+          <input id="d-photo-rights" type="checkbox" style="margin-top:2px;flex-shrink:0;">
+          <span>Je certifie avoir le droit de partager cette photo (je l'ai prise ou j'ai l'autorisation de son auteur).</span>
+        </label>
         <label class="btn-secondary photo-upload-btn" id="d-photo-add-label">
           + Ajouter une photo
           <input id="d-photo-add-input" type="file" accept="image/*" style="display:none;">
@@ -1234,7 +1238,7 @@
   <div id="mod-panel">
     <h2>🛡 Modération</h2>
 
-    <div class="comments-title" style="margin-top:4px;">🎉🗓️ Événements en attente de publication</div>
+    <div class="comments-title" style="margin-top:4px;">⏳ En attente de publication</div>
     <div class="loc-hint" id="mod-weekend-count">chargement…</div>
     <div id="mod-weekend-list"></div>
 
@@ -2315,7 +2319,7 @@
     statusMsg.textContent = '';
 
     const coords = pendingLatLng || QUARTIERS[selectedQuartier];
-    const needsApproval = MODERATED_CATEGORIES.includes(selectedCat);
+    const needsApproval = !isAdmin;   // tout ajout public passe en attente de validation (admin = publication directe)
     const newPin = {
       id: 'pin-' + Date.now() + '-' + Math.random().toString(36).slice(2,7),
       name: nameInput.value.trim(),
@@ -2343,7 +2347,7 @@
       render();
       closeModal();
       showToast(needsApproval
-        ? 'Merci ! Votre événement sera visible après validation par un·e admin ✦'
+        ? 'Merci ! Votre bon plan sera visible après validation par un·e admin ✦'
         : 'Bon plan ajouté ✦');
     }else{
       allPins.pop();
@@ -2801,6 +2805,7 @@
     const statusEl = document.getElementById('d-photo-status');
     statusEl.textContent = '';
     addInput.value = '';
+    { const rr = document.getElementById('d-photo-rights'); if(rr) rr.checked = false; }
 
     if(photos.length >= MAX_PHOTOS_PER_PIN){
       addLabel.style.display = 'none';
@@ -2810,6 +2815,13 @@
       addInput.onchange = async ()=>{
         const file = addInput.files[0];
         if(!file) return;
+        const rights = document.getElementById('d-photo-rights');
+        if(rights && !rights.checked){
+          statusEl.style.color = 'var(--brique)';
+          statusEl.textContent = 'Cochez la case pour certifier que vous avez le droit de partager cette photo.';
+          addInput.value = '';
+          return;
+        }
         const hp = document.getElementById('d-photo-website');
         if(hp && hp.value.trim() !== ''){
           showToast('Photo ajoutée ✦');
@@ -3122,7 +3134,7 @@
     const pending = allPins.filter(p=> p.status==='pending').sort((a,b)=>a.ts-b.ts);
     const list = document.getElementById('mod-weekend-list');
     const count = document.getElementById('mod-weekend-count');
-    count.textContent = `${pending.length} événement${pending.length>1?'s':''} en attente de publication`;
+    count.textContent = `${pending.length} contribution${pending.length>1?'s':''} en attente de publication`;
     list.innerHTML = '';
     if(pending.length === 0){
       list.innerHTML = `<div class="no-reports">Rien en attente pour l'instant.</div>`;
