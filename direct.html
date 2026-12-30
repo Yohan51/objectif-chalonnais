@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <link rel="canonical" href="https://lobjectifchalonnais.fr/direct.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Les directs — L'Objectif Châlonnais</title>
-<meta name="description" content="Les directs vidéo de L'Objectif Châlonnais : événements, sport et vie locale à Châlons-en-Champagne, en direct et en replay.">
+<title>Nos vidéos — L'Objectif Châlonnais</title>
+<meta name="description" content="Toutes les vidéos de L'Objectif Châlonnais : la dernière publiée et les précédentes en replay, à Châlons-en-Champagne.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="L'Objectif Châlonnais">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="En direct — L'Objectif Châlonnais">
-<meta property="og:description" content="Suivez nos directs depuis Châlons-en-Champagne, et retrouvez toutes nos vidéos en replay.">
+<meta property="og:title" content="Nos vidéos — L'Objectif Châlonnais">
+<meta property="og:description" content="La dernière vidéo de L'Objectif Châlonnais et toutes les précédentes en replay.">
 <meta property="og:url" content="https://lobjectifchalonnais.fr/direct.html">
 <meta property="og:image" content="https://lobjectifchalonnais.fr/icons/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -68,12 +68,11 @@
   .btn-main:hover{background:var(--sky-deep);border-color:var(--sky-deep);}
   .btn:disabled{opacity:.55;cursor:not-allowed;}
 
-  /* Scène : lecteur + tchat */
+  /* Scène : lecteur vidéo */
   .scene{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;}
-  .scene.avec-tchat{grid-template-columns:minmax(0,1fr) 360px;}
   .ecran{position:relative;aspect-ratio:16/9;background:var(--ecran);border-radius:18px;overflow:hidden;}
   .ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  /* Vidéo verticale (Facebook portrait : Reel, story, live au téléphone) */
+  /* Vidéo verticale (Short) */
   .ecran.portrait{aspect-ratio:9/16;max-width:min(100%,360px);margin-left:auto;margin-right:auto;}
   /* Bouton plein écran (par-dessus le lecteur) */
   .plein-ecran{
@@ -90,7 +89,7 @@
   @media (max-width:420px){ .plein-ecran .txt-pe{display:none;} .plein-ecran{padding:0;width:40px;} }
   .facade{
     position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    border:0;width:100%;cursor:pointer;color:#fff;font:inherit;text-align:center;padding:24px;
+    border:0;width:100%;cursor:pointer;color:#fff;text-align:center;padding:24px;font:inherit;
     background:
       radial-gradient(120% 90% at 20% 10%, rgba(46,151,199,.35), transparent 60%),
       radial-gradient(90% 80% at 90% 100%, rgba(200,35,30,.35), transparent 60%),
@@ -110,28 +109,16 @@
   .ecran-vide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;padding:24px;
     background:radial-gradient(120% 90% at 20% 10%, rgba(46,151,199,.30), transparent 60%), var(--ecran);}
   .ecran-vide .gros{font-family:var(--font-display);font-size:clamp(24px,3.4vw,36px);font-weight:800;line-height:1.1;}
-  .ecran-vide p{margin:0;opacity:.8;max-width:44ch;}
-  .ecran-vide .date{font-family:var(--font-display);font-size:clamp(28px,4.4vw,46px);font-weight:800;color:#9FD8F5;line-height:1.05;}
+  .ecran-vide p{margin:0;opacity:.85;max-width:44ch;}
   .viseur{position:absolute;width:26px;height:26px;border-color:rgba(255,255,255,.55);border-style:solid;border-width:0;pointer-events:none;z-index:2;}
   .viseur.hg{top:14px;left:14px;border-top-width:2px;border-left-width:2px;}
   .viseur.hd{top:14px;right:14px;border-top-width:2px;border-right-width:2px;}
   .viseur.bg{bottom:14px;left:14px;border-bottom-width:2px;border-left-width:2px;}
   .viseur.bd{bottom:14px;right:14px;border-bottom-width:2px;border-right-width:2px;}
-  .rec{position:absolute;top:16px;left:50px;z-index:2;display:none;}
-  .scene.live .rec{display:inline-flex;}
-  .tchat{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0;}
-  .tchat iframe{flex:1;width:100%;border:0;min-height:420px;background:var(--surface);}
-  .tchat-tete{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between;gap:8px;font-size:14.5px;}
-  .tchat-attente{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--ink-soft);font-size:14.5px;}
   .sous-ecran{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;margin-top:14px;}
   .sous-ecran h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;}
   .sous-ecran .meta{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
   .actions{display:flex;gap:8px;flex-wrap:wrap;}
-
-  /* Être prévenu */
-  .prevenir{margin-top:22px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;}
-  .prevenir p{margin:0;flex:1;min-width:220px;color:var(--ink-soft);}
-  .prevenir strong{color:var(--ink);}
 
   /* Vidéos */
   .section-titre{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:48px 0 18px;}
@@ -152,13 +139,11 @@
   .videos-vide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--ink-soft);}
   .note-yt{font-size:12.5px;color:var(--ink-soft);margin-top:28px;}
 
-  @media (max-width:980px){ .scene.avec-tchat{grid-template-columns:minmax(0,1fr);} .tchat iframe{min-height:380px;} }
   @media (max-width:860px){ .videos{grid-template-columns:repeat(2,minmax(0,1fr));} }
   @media (max-width:560px){
     .wrap{padding-inline:16px;}
     .ecran{border-radius:12px;margin-inline:-4px;}
     .videos{grid-template-columns:minmax(0,1fr);gap:22px;}
-    .rec{left:44px;}
     .lire{width:68px;height:68px;}
     .facade strong,.facade small{display:none;}
   }
@@ -186,22 +171,20 @@
   <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
 </div>
 
-
 <main class="wrap">
   <div class="page-head">
     <div>
       <p class="eyebrow">En vidéo</p>
-      <h1>Les directs</h1>
-      <p>Événements, sport, vie locale : on vous emmène sur place, en direct depuis Châlons, que le direct soit lancé sur YouTube ou sur Facebook. Et toutes nos vidéos en replay.</p>
+      <h1>Nos vidéos</h1>
+      <p>La dernière vidéo de L'Objectif Châlonnais, et toutes les précédentes en replay. Événements, sport et vie locale à Châlons-en-Champagne.</p>
     </div>
-    <a class="btn" id="lien-chaine" href="https://www.youtube.com/@LObjectifCh%C3%A2lonnais" target="_blank" rel="noopener">Notre chaîne YouTube ↗</a>
+    <a class="btn" href="https://www.youtube.com/@lobjectifchalonnais" target="_blank" rel="noopener">Notre chaîne YouTube ↗</a>
   </div>
 
   <section class="scene" id="scene" aria-live="polite">
     <div>
       <div class="ecran" id="ecran">
         <span class="viseur hg"></span><span class="viseur hd"></span><span class="viseur bg"></span><span class="viseur bd"></span>
-        <span class="oc-live-pastille rec">En direct</span>
         <button class="plein-ecran" id="btn-plein" type="button" aria-label="Voir en plein écran" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           <span class="txt-pe">Plein écran</span>
@@ -216,23 +199,11 @@
         <div class="actions" id="actions-lecture"></div>
       </div>
     </div>
-    <aside class="tchat" id="tchat" hidden>
-      <div class="tchat-tete"><span>💬 Le tchat du direct</span><a id="tchat-lien" href="#" target="_blank" rel="noopener">Écrire ↗</a></div>
-      <div class="tchat-attente" id="tchat-attente">Le tchat s'affiche quand vous lancez la vidéo.</div>
-    </aside>
   </section>
 
-  <div class="prevenir" id="prevenir" hidden>
-    <p><strong>Ne manquez pas le prochain direct.</strong> Activez les alertes : vous serez prévenu sur votre téléphone dès qu'on lance la caméra.</p>
-    <button class="btn btn-main" type="button" id="btn-prevenir">🔔 Me prévenir</button>
-  </div>
-
-  <div class="section-titre">
-    <h2>Nos dernières vidéos</h2>
-    <a href="https://www.youtube.com/@LObjectifCh%C3%A2lonnais/videos" target="_blank" rel="noopener">Toutes les vidéos sur YouTube ↗</a>
-  </div>
+  <div class="section-titre"><h2>À revoir</h2></div>
   <div class="videos" id="videos"></div>
-  <p class="note-yt">Les vidéos sont diffusées par YouTube (et par Facebook pour certains directs) : rien n'est chargé depuis ces services tant que vous n'avez pas lancé une vidéo. <a href="confidentialite.html">En savoir plus</a></p>
+  <p class="note-yt">Les vidéos se mettent à jour automatiquement depuis notre chaîne YouTube.</p>
 </main>
 
 <footer class="oc-pied">
@@ -243,8 +214,6 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="direct.js"></script>
-<script src="compteur.js" defer></script>
 <script src="app.js"></script>
 <script src="push.js"></script>
 <script src="chat.js"></script>
@@ -252,25 +221,17 @@
 (function(){
   const $ = (id)=> document.getElementById(id);
   const esc = (s)=> String(s == null ? '' : s).replace(/[&<>"']/g, c=> ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
-  const D = window.OCDirect;
-  const CHAINE = D.CHAINE;
-  let etat = null;          // dernier état du direct
-  let lecture = null;       // { type:'live'|'video', id }
-  let videos = [];
-
-  // Mobile : Facebook refuse la lecture intégrée (on ouvre Facebook). iPhone : pas de plein écran par code.
-  const MOBILE = /iphone|ipad|ipod|android/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
   const PLEIN_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  let lectureId = null, videos = [];
 
-  const majuscule = (t)=> t.charAt(0).toUpperCase() + t.slice(1);
-  function heure(iso){ return new Date(iso).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }).replace(':', 'h'); }
   function jour(iso){
     const d = new Date(iso), j = Math.floor((Date.now() - d) / 864e5);
-    if(j < 1 && new Date().toDateString() === d.toDateString()) return 'aujourd\'hui';
+    if(j < 1 && new Date().toDateString() === d.toDateString()) return "aujourd'hui";
     if(j < 2) return 'hier';
     if(j < 7) return `il y a ${j} jours`;
     return d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
   }
+  function quand(v){ return v.date ? ('Publiée ' + (/^(aujourd|hier|il y a)/.test(jour(v.date)) ? jour(v.date) : 'le ' + jour(v.date))) : ''; }
   function iframe(src, titre){
     const f = document.createElement('iframe');
     f.src = src; f.title = titre || 'Vidéo';
@@ -279,184 +240,83 @@
     return f;
   }
   function viderEcran(){ $('ecran').querySelectorAll('iframe,.facade,.ecran-vide').forEach(n=> n.remove()); }
-  function boutonYT(href, txt){ return `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener">${esc(txt)} ↗</a>`; }
-
-  // ---------- Plein écran ----------
-  function montrerPlein(oui){ const b = $('btn-plein'); if(b) b.hidden = !(oui && PLEIN_OK); }  // caché sur iPhone (pas de plein écran par code)
-  function ouvrirExterne(){
-    // iPhone : Apple interdit le plein écran par code → on ouvre la vidéo là où il fonctionne
-    let url = (lecture && lecture.type === 'video') ? `https://www.youtube.com/watch?v=${encodeURIComponent(lecture.id)}` : lienLive();
-    if(!url) return;
-    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
-    document.body.appendChild(a); a.click(); a.remove();
+  function montrerPlein(oui){ const b = $('btn-plein'); if(b) b.hidden = !(oui && PLEIN_OK); }
+  function ouvrirYT(){
+    if(!lectureId) return;
+    const a = document.createElement('a'); a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(lectureId);
+    a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
   }
   function pleinEcran(){
-    const ec = $('ecran'); const ifr = ec.querySelector('iframe'); const cible = ifr || ec;
-    const req = cible.requestFullscreen || cible.webkitRequestFullscreen;   // Android / ordinateur
-    if(req){ try{ const p = req.call(cible); if(p && p.catch) p.catch(ouvrirExterne); return; }catch(e){} }
-    ouvrirExterne();                                                         // iPhone et navigateurs sans l'API
+    const ec = $('ecran'), ifr = ec.querySelector('iframe'), cible = ifr || ec;
+    const req = cible.requestFullscreen || cible.webkitRequestFullscreen;
+    if(req){ try{ const p = req.call(cible); if(p && p.catch) p.catch(ouvrirYT); return; }catch(e){} }
+    ouvrirYT();
   }
+  function marquer(id){ document.querySelectorAll('.video').forEach(b=> b.classList.toggle('en-lecture', b.dataset.id === id)); }
 
-  // ---------- Direct en cours ----------
-  function urlLive(){
-    if(etat.fb) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(etat.fb)}&show_text=false&autoplay=true&allowfullscreen=true&width=${etat.vertical ? 405 : 1280}`;
-    return etat.video
-      ? `https://www.youtube.com/embed/${encodeURIComponent(etat.video)}?autoplay=1&playsinline=1&rel=0`
-      : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(CHAINE)}&autoplay=1&playsinline=1&rel=0`;
-  }
-  function lienLive(){
-    if(etat.fb) return etat.fb;
-    return etat.video ? `https://www.youtube.com/watch?v=${encodeURIComponent(etat.video)}` : `https://www.youtube.com/channel/${encodeURIComponent(CHAINE)}/live`;
-  }
-  function cleLive(){ return etat.fb || etat.video || 'chaine'; }
-  function afficherLive(){
-    $('scene').classList.add('live');
-    $('ecran').classList.toggle('portrait', !!(etat && etat.vertical && etat.fb));   // cadre vertical si vidéo portrait
-    $('prevenir').hidden = true;
-    const avecTchat = !!etat.video && !etat.fb;
-    $('scene').classList.toggle('avec-tchat', avecTchat);
-    $('tchat').hidden = !avecTchat;
-    if(avecTchat) $('tchat-lien').href = `https://www.youtube.com/live_chat?v=${encodeURIComponent(etat.video)}`;
-    $('titre-lecture').textContent = etat.titre || 'L\'Objectif Châlonnais en direct';
-    $('meta-lecture').textContent = (etat.debut ? `En direct depuis ${heure(etat.debut)}` : 'En direct') + (etat.fb ? ' · sur Facebook · la vidéo ne s\'affiche pas ? Ouvrez-la sur Facebook' : '');
-    $('actions-lecture').innerHTML = etat.fb
-      ? boutonYT(lienLive(), '▶ Regarder et commenter sur Facebook')
-      : boutonYT(lienLive(), 'Ouvrir sur YouTube');
+  function infos(v){
+    $('titre-lecture').textContent = v.titre || 'Vidéo';
+    $('meta-lecture').textContent = quand(v);
+    $('actions-lecture').innerHTML = `<a class="btn" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>`;
     $('sous-ecran').hidden = false;
-    if(lecture && lecture.type === 'live' && lecture.id === cleLive()) return;   // déjà en lecture : on ne coupe pas
-    lecture = null;
-    viderEcran();
-    montrerPlein(false);                              // façade affichée : pas encore de lecteur
+  }
+  function facade(v){
+    viderEcran(); montrerPlein(false);
+    $('ecran').classList.toggle('portrait', !!v.court);
     const f = document.createElement('button');
-    f.type = 'button'; f.className = 'facade';
-    if(etat.video){ f.classList.add('avec-image'); f.style.backgroundImage = `url("https://i.ytimg.com/vi/${encodeURIComponent(etat.video)}/hqdefault_live.jpg")`; }
-    f.innerHTML = `<span class="lire" aria-hidden="true"></span><strong>${esc(etat.titre || 'Regarder le direct')}</strong><small>Touchez pour lancer le direct. La vidéo est diffusée par ${etat.fb ? 'Facebook' : 'YouTube'}.</small>`;
-    f.setAttribute('aria-label', 'Regarder le direct');
-    // Facebook : lien « de partage » impossible à intégrer, ET sur mobile Facebook refuse la lecture
-    // intégrée de toute façon → on ouvre Facebook. YouTube (et FB sur ordinateur) : lecture dans l'appli.
-    const fbCourt = etat.fb && !/\/videos\/\d|watch\/\?v=\d/.test(etat.fb);
-    const versFacebook = etat.fb && (fbCourt || MOBILE);
-    if(versFacebook){
-      f.querySelector('small').textContent = 'Touchez pour regarder le direct sur Facebook.';
-      f.onclick = ouvrirExterne;
-    }else f.onclick = lancerLive;
+    f.type = 'button'; f.className = 'facade avec-image';
+    f.style.backgroundImage = `url("https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg")`;
+    f.innerHTML = `<span class="lire" aria-hidden="true"></span><strong>${esc(v.titre)}</strong><small>Touchez pour lancer la vidéo.</small>`;
+    f.setAttribute('aria-label', 'Lire : ' + (v.titre || 'vidéo'));
+    f.onclick = ()=> jouer(v);
     $('ecran').append(f);
-    if(avecTchat) $('tchat-attente').hidden = false, $('tchat').querySelectorAll('iframe').forEach(n=> n.remove());
+    infos(v); marquer(v.id);
   }
-  function lancerLive(){
-    viderEcran();
-    montrerPlein(true);
-    $('ecran').append(iframe(urlLive(), etat.titre || 'Direct'));
-    lecture = { type:'live', id: cleLive() };
-    marquerVideo(null);
-    if(etat.video && !$('tchat').hidden && !$('tchat').querySelector('iframe')){
-      $('tchat-attente').hidden = true;
-      $('tchat').append(iframe(`https://www.youtube.com/live_chat?v=${encodeURIComponent(etat.video)}&embed_domain=${encodeURIComponent(location.hostname)}`, 'Tchat du direct'));
-    }
-  }
-
-  // ---------- Pas de direct ----------
-  function afficherAttente(){
-    $('scene').classList.remove('live', 'avec-tchat');
-    $('ecran').classList.remove('portrait');
-    montrerPlein(false);
-    $('tchat').hidden = true; $('tchat').querySelectorAll('iframe').forEach(n=> n.remove());
-    if(lecture && lecture.type === 'video') return;        // une vidéo est en cours de lecture : on la laisse
-    lecture = null;
-    viderEcran();
-    $('sous-ecran').hidden = true;
-    const v = document.createElement('div'); v.className = 'ecran-vide';
-    if(etat && etat.prochain){
-      v.innerHTML = `<p>Prochain direct</p><div class="date">${esc(majuscule(D.dateFr(etat.prochain.le)))}</div>${etat.prochain.titre ? `<p>${esc(etat.prochain.titre)}</p>` : ''}`;
-    }else{
-      v.innerHTML = `<div class="gros">Pas de direct en ce moment</div><p>Retrouvez nos dernières vidéos juste en dessous, ou activez les alertes pour être prévenu du prochain direct.</p>`;
-    }
-    $('ecran').append(v);
-    majPrevenir();
-  }
-
-  // ---------- Vidéos (replays) ----------
-  function jouerVideo(v){
-    viderEcran();
-    montrerPlein(true);
-    $('ecran').classList.remove('portrait');   // les rediffusions YouTube sont en paysage
+  function jouer(v){
+    viderEcran(); montrerPlein(true);
+    $('ecran').classList.toggle('portrait', !!v.court);
     $('ecran').append(iframe(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&playsinline=1&rel=0`, v.titre));
-    lecture = { type:'video', id: v.id };
-    $('titre-lecture').textContent = v.titre;
-    $('meta-lecture').textContent = v.date ? 'Publiée ' + (jour(v.date) === 'aujourd\'hui' || jour(v.date) === 'hier' ? jour(v.date) : (/^il y a/.test(jour(v.date)) ? jour(v.date) : 'le ' + jour(v.date))) : '';
-    const retour = etat && etat.live ? `<button class="btn btn-main" type="button" id="retour-live">🔴 Revenir au direct</button>` : (etat && !etat.live ? `<button class="btn" type="button" id="fermer-video">Fermer</button>` : '');
-    $('actions-lecture').innerHTML = retour + boutonYT(`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`, 'Ouvrir sur YouTube');
-    $('sous-ecran').hidden = false;
-    const r = $('retour-live'); if(r) r.onclick = ()=>{ lecture = null; afficherLive(); lancerLive(); };
-    const fe = $('fermer-video'); if(fe) fe.onclick = ()=>{ lecture = null; marquerVideo(null); afficherAttente(); };
-    marquerVideo(v.id);
+    lectureId = v.id;
+    infos(v); marquer(v.id);
     $('ecran').scrollIntoView({ behavior:'smooth', block:'start' });
   }
-  function marquerVideo(id){ document.querySelectorAll('.video').forEach(b=> b.classList.toggle('en-lecture', b.dataset.id === id)); }
-  async function chargerVideos(){
-    const zone = $('videos');
-    try{
-      const r = await fetch('data/videos.json', { cache:'no-cache' });
-      if(!r.ok) throw new Error();
-      videos = ((await r.json()).videos || []).slice(0, 12);
-    }catch(e){ videos = []; }
-    if(!videos.length){
-      zone.innerHTML = `<p class="videos-vide">Les vidéos de notre chaîne apparaîtront ici. En attendant, <a href="https://www.youtube.com/@LObjectifCh%C3%A2lonnais/videos" target="_blank" rel="noopener">retrouvez-les sur YouTube</a>.</p>`;
-      return;
-    }
+  function grille(){
+    const zone = $('videos'), reste = videos.slice(1, 13);
+    if(!reste.length){ zone.innerHTML = ''; return; }
     zone.innerHTML = '';
-    videos.forEach(v=>{
+    reste.forEach(v=>{
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'video'; b.dataset.id = v.id;
       b.innerHTML = `<span class="vignette"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="" loading="lazy" decoding="async">${v.court ? '<span class="tag-court">Short</span>' : ''}</span>
         <h3>${esc(v.titre)}</h3><span class="quand">${esc(v.date ? jour(v.date) : '')}</span>`;
-      b.onclick = ()=> jouerVideo(v);
+      b.onclick = ()=> jouer(v);
       zone.append(b);
     });
-    // lien direct vers une vidéo : direct.html#v=ID
-    const m = location.hash.match(/^#v=([A-Za-z0-9_-]{11})$/);
-    if(m){ const v = videos.find(x=> x.id === m[1]) || { id: m[1], titre: 'Vidéo' }; jouerVideo(v); }
   }
-
-  // ---------- Alertes ----------
-  async function majPrevenir(){
-    const OA = window.OCAlertes, p = $('prevenir');
-    if(etat && etat.live){ p.hidden = true; return; }
-    if(!OA || (!OA.disponible && !OA.iphoneSansAppli)){ p.hidden = true; return; }
-    if(OA.disponible && await OA.abonnement()){ p.hidden = true; return; }
-    p.hidden = false;
-    const b = $('btn-prevenir');
-    if(OA.iphoneSansAppli){
-      b.textContent = 'Comment faire ?';
-      b.onclick = ()=>{ p.querySelector('p').innerHTML = '<strong>Sur iPhone, les alertes passent par l\'application.</strong> Touchez Partager puis « Sur l\'écran d\'accueil », ouvrez l\'appli L\'Objectif, puis revenez ici.'; b.hidden = true; };
+  async function init(){
+    try{
+      const r = await fetch('data/videos.json', { cache:'no-cache' });
+      if(!r.ok) throw new Error();
+      videos = ((await r.json()).videos || []);
+    }catch(e){ videos = []; }
+    if(!videos.length){
+      viderEcran();
+      const v = document.createElement('div'); v.className = 'ecran-vide';
+      v.innerHTML = `<div class="gros">Nos vidéos arrivent</div><p>Retrouvez-les en attendant sur <a style="color:#9FD8F5" href="https://www.youtube.com/@lobjectifchalonnais/videos" target="_blank" rel="noopener">notre chaîne YouTube</a>.</p>`;
+      $('ecran').append(v);
       return;
     }
-    b.onclick = async ()=>{
-      b.disabled = true;
-      try{
-        const r = await OA.activer();
-        if(r === 'refuse') p.querySelector('p').innerHTML = '<strong>Alertes refusées.</strong> Vous pourrez les autoriser plus tard dans les réglages de votre téléphone.';
-        else if(await OA.abonnement()) p.querySelector('p').innerHTML = '<strong>C\'est noté !</strong> Vous serez prévenu dès le prochain direct.', b.hidden = true;
-      }catch(e){}
-      b.disabled = false;
-    };
-  }
-
-  // ---------- État du direct ----------
-  document.addEventListener('oc-direct', (e)=>{
-    const avant = etat;
-    etat = e.detail;
-    if(etat.live){
-      if(lecture && lecture.type === 'video') return;     // le visiteur regarde un replay : il a le bouton « Revenir au direct »
-      afficherLive();
+    const m = location.hash.match(/^#v=([A-Za-z0-9_-]{11})$/);
+    if(m){
+      const v = videos.find(x=> x.id === m[1]) || { id: m[1], titre: 'Vidéo' };
+      jouer(v);
     }else{
-      if(avant && avant.live && lecture && lecture.type === 'live'){ lecture = null; }  // le direct vient de se terminer
-      afficherAttente();
+      facade(videos[0]);   // la dernière vidéo, en grand (clic pour lancer)
     }
-  });
-
-  { const bp = $('btn-plein'); if(bp) bp.onclick = pleinEcran; }   // bouton plein écran
-  chargerVideos();
+    grille();
+  }
+  { const b = $('btn-plein'); if(b) b.onclick = pleinEcran; }
+  init();
 })();
 </script>
 <script src="bandeau.js"></script>
