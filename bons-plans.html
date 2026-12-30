@@ -2036,9 +2036,15 @@
           </label>
           ${p.hasCoverPhoto ? `<span class="cover-remove-link" id="d-cover-remove">Retirer</span>` : ''}
         </div>
+        <div class="cover-credit-row" style="display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+          <input type="text" id="d-cover-credit" placeholder="Crédit photo : nom de l'auteur" style="flex:1;min-width:160px;font:inherit;font-size:13px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--encre);">
+          <button type="button" class="cover-upload-btn" id="d-cover-credit-save">Enregistrer le crédit</button>
+        </div>
         <div id="d-cover-status" style="font-size:11.5px;color:var(--brique);margin-top:6px;"></div>
       `;
       document.getElementById('d-cover-input').onchange = (e)=> handleCoverUpload(p.id, e.target.files[0]);
+      const creditSaveBtn = document.getElementById('d-cover-credit-save');
+      if(creditSaveBtn) creditSaveBtn.onclick = ()=> saveCoverCredit(p.id);
       const removeLink = document.getElementById('d-cover-remove');
       if(removeLink) removeLink.onclick = ()=> removeCoverPhoto(p.id);
     }else{
@@ -2058,8 +2064,10 @@
       if(cover && detailPinId === p.id){
         bannerEl.innerHTML = `
           <img src="${escapeHtml(cover.dataUrl)}" alt="${escapeHtml(p.name)}">
-          <div class="cover-caption">Photo ajoutée par ${escapeHtml(cover.author || "L'Objectif Chalonnais")}</div>
+          <div class="cover-caption">📷 ${escapeHtml(cover.author || "L'Objectif Chalonnais")}</div>
         `;
+        const ci = document.getElementById('d-cover-credit');
+        if(ci && !ci.value) ci.value = (cover.author && cover.author !== "L'Objectif Chalonnais") ? cover.author : '';
       }
     }catch(e){
       bannerEl.style.display = 'none';
@@ -2078,7 +2086,7 @@
       filtered.push({
         id: 'ph-' + Date.now() + '-' + Math.random().toString(36).slice(2,7),
         dataUrl,
-        author: "L'Objectif Chalonnais",
+        author: (document.getElementById('d-cover-credit') && document.getElementById('d-cover-credit').value.trim()) || "L'Objectif Chalonnais",
         official: true,
         ts: Date.now()
       });
@@ -2099,6 +2107,28 @@
       statusEl.textContent = err.message === 'too-large'
         ? 'Cette image est trop lourde (max 8 Mo).'
         : "Ce fichier n'a pas pu être traité, essayez une autre photo.";
+    }
+  }
+
+  async function saveCoverCredit(pinId){
+    const input = document.getElementById('d-cover-credit');
+    const statusEl = document.getElementById('d-cover-status');
+    const credit = (input && input.value.trim()) || '';
+    const photos = await loadPhotosForPin(pinId);
+    const cover = photos.find(ph=>ph.official);
+    if(!cover){
+      if(statusEl){ statusEl.style.color = 'var(--brique)'; statusEl.textContent = "Ajoutez d'abord une photo, puis enregistrez son crédit."; }
+      return;
+    }
+    cover.author = credit || "L'Objectif Chalonnais";
+    const success = await savePhotosForPin(pinId, photos);
+    if(success){
+      delete photoThumbCache[pinId];
+      renderDetail();
+      showToast('Crédit photo enregistré ✦');
+    }else if(statusEl){
+      statusEl.style.color = 'var(--brique)';
+      statusEl.textContent = "Impossible d'enregistrer le crédit, réessayez.";
     }
   }
 
