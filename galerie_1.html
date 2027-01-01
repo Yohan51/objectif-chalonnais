@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://lobjectifchalonnais.fr/galerie.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Galerie photo — L'Objectif Châlonnais</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="L'Objectif Châlonnais">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Châlons en images">
+<meta property="og:description" content="Les reportages photo de L'Objectif Châlonnais, album par album.">
+<meta property="og:url" content="https://lobjectifchalonnais.fr/galerie.html">
+<meta property="og:image" content="https://lobjectifchalonnais.fr/icons/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Les photos de L'Objectif Châlonnais : événements, sport, culture et vie de Châlons-en-Champagne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="site.css?v=34">
+<script src="theme.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FBFAF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L'Objectif">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<style>
+  /* Planche contact : albums en grille, photos en colonnes, visionneuse plein écran */
+  :root{
+    --bg:#F4F8FA;
+    --surface:#FFFFFF;
+    --ink:#183140;
+    --ink-soft:#4B6372;
+    --line:#D7E3EA;
+    --sky:#9FD8F5;
+    --sky-deep:#2E97C7;
+    --tile:#E3EDF2;
+    --font-display:'Baloo 2', 'Nunito', system-ui, sans-serif;
+    --font-body:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F2230; --surface:#183140; --ink:#EAF4F9; --ink-soft:#A9C2D0;
+      --line:#2B4A5E; --sky-deep:#6CC1EA; --tile:#1D3A4C; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F2230; --surface:#183140; --ink:#EAF4F9; --ink-soft:#A9C2D0;
+    --line:#2B4A5E; --sky-deep:#6CC1EA; --tile:#1D3A4C; color-scheme:dark;
+  }
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html,body{margin:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;}
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:20px;}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0;}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-deep);margin:0 0 10px;}
+
+  .page-head{padding-block:44px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;}
+  .page-head h1{font-size:clamp(34px,5vw,52px);font-weight:800;}
+  .page-head p{margin:10px 0 0;color:var(--ink-soft);max-width:56ch;}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    font:inherit;font-weight:800;font-size:14px;color:var(--ink);
+    background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
+    padding:8px 16px;cursor:pointer;text-decoration:none;
+  }
+  .back:hover{border-color:var(--sky-deep);}
+  .back:focus-visible,.album:focus-visible,.shot:focus-visible{outline:3px solid var(--sky);outline-offset:3px;}
+  .count{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);}
+
+  /* Albums */
+  .albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px 24px;padding-bottom:64px;}
+  .album{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);cursor:pointer;background:none;border:none;padding:0;text-align:left;font:inherit;}
+  .album-cover{
+    position:relative;aspect-ratio:4/3;max-width:100%;border-radius:10px;overflow:hidden;background:var(--tile);
+  }
+  .album-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+  .album:hover .album-cover img{transform:scale(1.04);}
+  .album-cover::before,.album-cover::after{
+    content:"";position:absolute;width:22px;height:22px;border-color:#fff;border-style:solid;z-index:1;opacity:.9;pointer-events:none;
+  }
+  .album-cover::before{top:10px;left:10px;border-width:3px 0 0 3px;border-radius:5px 0 0 0;}
+  .album-cover::after{bottom:10px;right:10px;border-width:0 3px 3px 0;border-radius:0 0 5px 0;}
+  .album h3{font-size:21px;font-weight:700;}
+  .album-meta{display:flex;gap:12px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);}
+
+  /* Photos d'un album */
+  .shots{columns:3 260px;column-gap:12px;padding-bottom:64px;}
+  .shot{
+    display:block;width:100%;margin:0 0 12px;break-inside:avoid;
+    border:none;padding:0;background:var(--tile);border-radius:8px;overflow:hidden;cursor:zoom-in;
+  }
+  .shot img{width:100%;height:auto;display:block;min-height:120px;}
+
+  /* États */
+  .state{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px;margin-bottom:64px;max-width:640px;
+  }
+  .state h2{font-size:26px;font-weight:800;margin-bottom:8px;}
+  .state p{margin:0;color:var(--ink-soft);}
+  .skeleton{aspect-ratio:4/3;border-radius:10px;background:var(--tile);}
+
+  /* Visionneuse */
+  .viewer{
+    position:fixed;inset:0;z-index:2000;
+    background:rgba(8,18,26,.96);color:#fff;
+    display:flex;flex-direction:column;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-family:var(--font-mono);font-size:13px;}
+  .viewer-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .viewer-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 56px 16px;touch-action:pan-y;}
+  .viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;}
+  .vbtn{
+    background:rgba(255,255,255,.12);color:#fff;border:none;cursor:pointer;
+    width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .vbtn:hover{background:rgba(255,255,255,.24);}
+  .vbtn:focus-visible{outline:2px solid #9FD8F5;outline-offset:2px;}
+  .vprev,.vnext{position:absolute;top:50%;transform:translateY(-50%);}
+  .vprev{left:8px;} .vnext{right:8px;}
+  .viewer-credit{text-align:center;font-size:12.5px;opacity:.7;padding:0 16px 14px;}
+  @media (max-width:600px){
+    .viewer-stage{padding:0 0 12px;}
+    .vprev,.vnext{top:auto;bottom:18px;transform:none;}
+    .shots{columns:2 150px;column-gap:8px;}
+    .shot{margin-bottom:8px;}
+    .albums{grid-template-columns:minmax(0,1fr);}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<nav class="oc-nav" aria-label="Navigation principale">
+  <a class="oc-nav-logo" href="index.html"><img src="logo.png" alt="L'Objectif Châlonnais — accueil"></a>
+  <div class="oc-nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="actus.html">Actus</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="direct.html">Vidéos</a>
+    <a href="jeux.html">Jeux</a>
+    <a href="bons-plans.html">Bons plans</a>
+    <a href="galerie.html" aria-current="page">Galerie</a>
+    <a href="quiz.html">Quiz</a>
+  </div>
+</nav>
+
+<!-- Bandeau défilant (accroches) -->
+<div class="ticker" id="ticker" data-titres="non" aria-label="L'Objectif Châlonnais">
+  <div class="ticker-label">L'Objectif</div>
+  <div class="ticker-track"><div class="ticker-move" id="ticker-move"></div></div>
+</div>
+
+
+<main class="wrap">
+  <!-- Liste des albums -->
+  <section id="view-albums">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Galerie photo</p>
+        <h1>Châlons en images</h1>
+        <p>Événements, sport, culture et vie de quartier : les reportages photo de L'Objectif Châlonnais, album par album.</p>
+      </div>
+      <span class="count" id="albums-count"></span>
+    </div>
+    <div class="albums" id="albums">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+    <div class="state" id="albums-state" hidden></div>
+  </section>
+
+  <!-- Un album -->
+  <section id="view-album" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow" id="album-date"></p>
+        <h1 id="album-title"></h1>
+        <p class="count" id="album-count"></p>
+        <p class="count" id="album-credit" style="margin-top:4px;"></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="back" type="button" id="copy-album">🔗 Copier le lien</button>
+        <a class="back" href="galerie.html" id="back-albums">← Tous les albums</a>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+    <div class="state" id="album-state" hidden></div>
+  </section>
+</main>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+  <div class="viewer-bar">
+    <span id="viewer-title"></span>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span id="viewer-pos"></span>
+      <button class="vbtn" type="button" id="viewer-close" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+  <div class="viewer-stage" id="viewer-stage">
+    <button class="vbtn vprev" type="button" id="viewer-prev" aria-label="Photo précédente">‹</button>
+    <img id="viewer-img" alt="">
+    <button class="vbtn vnext" type="button" id="viewer-next" aria-label="Photo suivante">›</button>
+  </div>
+  <div class="viewer-credit" id="viewer-credit">© L'Objectif Châlonnais · Toute réutilisation sur demande</div>
+</div>
+
+<footer class="oc-pied">
+  <span>© L'Objectif Châlonnais · Association loi 1901</span>
+  <a href="partenaires.html">Nos partenaires</a>
+  <a href="proposer.html">Envoyez-nous votre info</a>
+  <a href="mentions-legales.html">Mentions légales et confidentialité</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="galerie-donnees.js"></script>
+<script src="compteur.js" defer></script>
+<script>
+(function(){
+  const cfg = window.OC_CONFIG || {};
+  const URL_BASE = (cfg.supabaseUrl || '').replace(/\/+$/, '');
+  const CLE = cfg.supabaseCle || '';
+  const BUCKET = cfg.galerieBucket || 'galerie';
+  const IMG = /\.(jpe?g|png|webp|gif|avif)$/i;
+
+  const headers = { 'apikey': CLE, 'Content-Type': 'application/json' };
+  if(CLE.startsWith('eyJ')) headers['Authorization'] = 'Bearer ' + CLE;
+
+  const $ = (id)=> document.getElementById(id);
+  const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+
+  // « 2026-10-04 Foire de Châlons » -> { date:'4 octobre 2026', titre:'Foire de Châlons' }
+  function parseAlbum(name){
+    const m = name.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?[\s_-]+(.+)$/);
+    if(!m) return { date:'', titre:name.replace(/[_]+/g,' ') };
+    const mois = MOIS[parseInt(m[2],10)-1] || '';
+    const date = (m[3] ? parseInt(m[3],10)+' ' : '') + mois + ' ' + m[1];
+    return { date, titre:m[4].replace(/[_]+/g,' ') };
+  }
+  const G = window.OCGalerie;
+  function dimensions(img, p){ if(p.w && p.h){ img.width = p.w; img.height = p.h; } }
+
+  function showState(el, titre, texte){
+    el.innerHTML = `<h2></h2><p></p>`;
+    el.querySelector('h2').textContent = titre;
+    el.querySelector('p').textContent = texte;
+    el.hidden = false;
+  }
+
+  // ---------- Albums ----------
+  async function renderAlbums(){
+    $('view-album').hidden = true;
+    $('view-albums').hidden = false;
+    document.title = 'Galerie photo — L\'Objectif Châlonnais';
+    const grid = $('albums');
+    if(!G.configure){
+      grid.innerHTML = '';
+      showState($('albums-state'), 'La galerie arrive bientôt', 'Nos premiers albums sont en préparation. Revenez dans quelques jours !');
+      return;
+    }
+    try{
+      const folders = await G.albums();
+      if(!folders.length){
+        grid.innerHTML = '';
+        showState($('albums-state'), 'La galerie arrive bientôt', 'Nos premiers albums sont en préparation. Revenez dans quelques jours !');
+        return;
+      }
+      grid.innerHTML = '';
+      $('albums-count').textContent = `${folders.length} album${folders.length>1?'s':''}`;
+      folders.forEach(name=>{
+        const { date, titre } = parseAlbum(name);
+        const a = document.createElement('a');
+        a.className = 'album';
+        a.href = '#' + encodeURIComponent(name);
+        a.dataset.album = name;
+        a.innerHTML = `<div class="album-cover"></div><h3></h3><div class="album-meta"><span class="d"></span><span class="n"></span></div>`;
+        a.querySelector('h3').textContent = titre;
+        a.querySelector('.d').textContent = date;
+        grid.appendChild(a);
+        G.titre(name).then(t=>{ if(t) a.querySelector('h3').textContent = t; });
+        G.photos(name).then(photos=>{
+          a.querySelector('.n').textContent = `${photos.length} photo${photos.length>1?'s':''}`;
+          if(photos[0]){
+            const img = document.createElement('img');
+            img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+            img.src = G.url(name, photos[0], 'm');
+            a.querySelector('.album-cover').appendChild(img);
+          }
+        }).catch(()=>{});
+      });
+    }catch(e){
+      grid.innerHTML = '';
+      showState($('albums-state'), 'Impossible d\'afficher la galerie', 'La connexion aux photos a échoué. Rechargez la page dans quelques instants.');
+    }
+  }
+
+  // ---------- Un album ----------
+  let current = { name:'', photos:[] };
+  async function renderAlbum(name){
+    $('view-albums').hidden = true;
+    $('view-album').hidden = false;
+    $('album-state').hidden = true;
+    const { date } = parseAlbum(name);
+    let titre = parseAlbum(name).titre;
+    current = { name, photos: [], titre: null, credit: null };
+    $('album-title').textContent = titre;
+    $('album-credit').textContent = '';
+    G.fiche(name).then(f=>{
+      if(current.name !== name) return;
+      if(f.titre){ titre = f.titre; current.titre = f.titre; $('album-title').textContent = f.titre; document.title = `${f.titre} — Galerie L'Objectif Châlonnais`; }
+      current.credit = f.credit || null;
+      $('album-credit').textContent = f.credit ? ('📷 Photos : ' + f.credit) : '';
+    });
+    $('album-date').textContent = date || 'Album';
+    $('album-count').textContent = '';
+    document.title = `${titre} — Galerie L'Objectif Châlonnais`;
+    const shots = $('shots');
+    shots.innerHTML = '';
+    window.scrollTo(0,0);
+    try{
+      const photos = await G.photos(name);
+      if(current.name !== name) return;            // l'utilisateur a changé d'album entre-temps
+      current.photos = photos;
+      if(!photos.length){
+        showState($('album-state'), 'Cet album est vide', 'Les photos arrivent bientôt.');
+        return;
+      }
+      $('album-count').textContent = `${photos.length} photo${photos.length>1?'s':''}`;
+      photos.forEach((p,i)=>{
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'shot';
+        b.setAttribute('aria-label', `Agrandir la photo ${i+1}`);
+        const img = document.createElement('img');
+        img.loading = 'lazy'; img.decoding = 'async';
+        img.alt = `${titre}, photo ${i+1}`;
+        if(i < 6) img.loading = 'eager';           // les premières tout de suite
+        dimensions(img, p);
+        img.src = G.url(name, p, 'm');
+        b.appendChild(img);
+        b.onclick = ()=> openViewer(i);
+        shots.appendChild(b);
+      });
+    }catch(e){
+      showState($('album-state'), 'Impossible d\'afficher cet album', 'La connexion aux photos a échoué. Rechargez la page dans quelques instants.');
+    }
+  }
+
+  $('copy-album').onclick = async (e)=>{
+    try{ await navigator.clipboard.writeText(location.href); e.target.textContent = '✓ Lien copié'; }
+    catch(err){ e.target.textContent = 'Copiez l\'adresse de la page'; }
+    setTimeout(()=> e.target.textContent = '🔗 Copier le lien', 2200);
+  };
+
+  // ---------- Visionneuse ----------
+  let vIndex = 0, lastFocus = null;
+  function showPhoto(i){
+    const n = current.photos.length;
+    vIndex = (i + n) % n;
+    const p = current.photos[vIndex], vi = $('viewer-img');
+    const grande = G.url(current.name, p, 'g');
+    // affiche d'abord la version de la grille (déjà chargée), puis la grande dès qu'elle arrive
+    vi.src = G.url(current.name, p, 'm');
+    if(grande !== vi.src){
+      const pre = new Image();
+      pre.onload = ()=>{ if(current.photos[vIndex] === p) vi.src = grande; };
+      pre.src = grande;
+    }
+    vi.alt = `${current.titre || parseAlbum(current.name).titre}, photo ${vIndex+1}`;
+    $('viewer-pos').textContent = `${vIndex+1} / ${n}`;
+    // précharge la suivante et la précédente
+    [1, -1].forEach(d=>{ const q = current.photos[(vIndex + d + n) % n]; if(q && q !== p){ const pre = new Image(); pre.src = G.url(current.name, q, 'g'); } });
+  }
+  function openViewer(i){
+    lastFocus = document.activeElement;
+    $('viewer-title').textContent = current.titre || parseAlbum(current.name).titre;
+    const base = '© L\'Objectif Châlonnais · Réutilisation sur demande';
+    $('viewer-credit').textContent = current.credit ? ('📷 Photos : ' + current.credit + ' · ' + base) : base;
+    $('viewer').hidden = false;
+    document.body.style.overflow = 'hidden';
+    showPhoto(i);
+    $('viewer-close').focus();
+  }
+  function closeViewer(){
+    $('viewer').hidden = true;
+    document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  $('viewer-close').onclick = closeViewer;
+  $('viewer-prev').onclick = ()=> showPhoto(vIndex-1);
+  $('viewer-next').onclick = ()=> showPhoto(vIndex+1);
+  $('viewer-stage').addEventListener('click', (e)=>{ if(e.target.id === 'viewer-stage') closeViewer(); });
+  document.addEventListener('keydown', (e)=>{
+    if($('viewer').hidden) return;
+    if(e.key === 'Escape') closeViewer();
+    if(e.key === 'ArrowLeft') showPhoto(vIndex-1);
+    if(e.key === 'ArrowRight') showPhoto(vIndex+1);
+  });
+  let touchX = null;
+  $('viewer-stage').addEventListener('touchstart', (e)=>{ touchX = e.touches[0].clientX; }, { passive:true });
+  $('viewer-stage').addEventListener('touchend', (e)=>{
+    if(touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(dx) > 50) showPhoto(vIndex + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+  // Pas de clic droit « enregistrer l'image » dans la visionneuse
+  $('viewer-img').addEventListener('contextmenu', (e)=> e.preventDefault());
+
+  // ---------- Navigation par l'adresse (#nom_de_l_album) ----------
+  function route(){
+    const h = location.hash.slice(1);
+    if(h){
+      let name = h; try{ name = decodeURIComponent(h); }catch(e){}
+      renderAlbum(name);
+    }else{
+      if(!$('viewer').hidden) closeViewer();
+      renderAlbums();
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+<script src="app.js"></script>
+<script src="push.js"></script>
+<script src="chat.js"></script>
+<script src="bandeau.js"></script>
+</body>
+</html>
