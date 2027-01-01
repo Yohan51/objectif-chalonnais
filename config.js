@@ -15,8 +15,8 @@ window.OC_CONFIG = {
   },
 
   // ---------- Contact ----------
-  contact: 'lobjectifchalonnais@gmail.com',
-   telephone: '06 79 07 67 97',
+  contact: 'contact@lobjectifchalonnais.fr',
+  telephone: '06 87 86 15 42',
   rna: 'W511006024',
 
   // ---------- Soutenir l'association ----------
