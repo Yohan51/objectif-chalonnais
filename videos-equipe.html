@@ -46,6 +46,12 @@
  .breve .sp{margin-left:auto;}
  .oc-theme-eq{position:fixed;right:14px;bottom:14px;z-index:9999;width:42px;height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:19px;}
  .aide{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:14px;color:var(--ink-soft);}
+ .cand{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;}
+ .cand img{width:120px;height:68px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:var(--line);}
+ .cand .t{flex:1;min-width:0;}
+ .cand .t h3{font:inherit;font-weight:700;font-size:15px;margin:0;line-height:1.3;}
+ .cand .t .d{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+ .cand button{flex:0 0 auto;}
  .aide b{color:var(--ink);}
 </style>
 <script>
@@ -87,6 +93,12 @@
       <b>Ordre :</b> plus le nombre est petit, plus la vidéo apparaît en premier (0 = tout en haut).
     </div>
 
+    <div id="avalider-bloc" hidden>
+      <h2 style="font-size:20px;margin:18px 0 8px;">🔴 À valider (depuis YouTube)</h2>
+      <p class="sous" style="margin:0 0 12px;">Dernières vidéos de votre chaîne. Cliquez « Publier » pour les afficher sur le site.</p>
+      <div id="avalider"></div>
+    </div>
+    <h2 style="font-size:20px;margin:24px 0 10px;">✓ Vidéos publiées</h2>
     <div id="liste"></div>
   </main>
 </div>
@@ -121,6 +133,7 @@
       code=c; ecrireCode(c);
       $('vue-login').hidden=true; $('vue-app').hidden=false;
       dessiner(res.j||[]);
+      chargerAvalider(idsPublies(res.j||[]));
     });
   }
   $('vue-login').addEventListener('submit',function(e){
@@ -193,6 +206,37 @@
       if(res.ok&&res.j&&res.j.ok){el.remove();}
       else{msg(el,(res.j&&(res.j.erreur||res.j.message))||'Échec',false);btn.disabled=false;}
     }).catch(function(){msg(el,'Échec réseau',false);btn.disabled=false;});
+  }
+  function idsPublies(liste){
+    var ids={}; (liste||[]).forEach(function(v){ var m=(v.url||'').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); if(m) ids[m[1]]=true; }); return ids;
+  }
+  function chargerAvalider(publies){
+    fetch('data/videos.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{videos:[]};}).then(function(j){
+      var vids=(j.videos||[]).filter(function(v){return !publies[v.id];});
+      var box=$('avalider'); box.innerHTML='';
+      if(!vids.length){ $('avalider-bloc').hidden=true; return; }
+      $('avalider-bloc').hidden=false;
+      vids.forEach(function(v){
+        var d=document.createElement('div'); d.className='cand';
+        d.innerHTML='<img src="https://i.ytimg.com/vi/'+encodeURIComponent(v.id)+'/mqdefault.jpg" alt="" loading="lazy">'
+          +'<div class="t"><h3>'+esc(v.titre)+'</h3><span class="d">'+(v.court?'Short \u00b7 ':'')+esc(v.date?v.date.slice(0,10):'')+'</span></div>'
+          +'<button class="btn sm" type="button">Publier</button>';
+        d.querySelector('button').onclick=function(){publierYT(v,d);};
+        box.append(d);
+      });
+    }).catch(function(){});
+  }
+  function publierYT(v,el){
+    var c=lireCode()||code; if(!c)return;
+    var btn=el.querySelector('button'); btn.disabled=true; btn.textContent='Publication\u2026';
+    rpc('oc_videos_definir',{p_code:c,p_id:null,p_titre:v.titre||'',p_url:'https://www.youtube.com/watch?v='+v.id,p_ordre:0,p_actif:true}).then(function(res){
+      if(res.ok&&res.j&&res.j.ok){ el.remove(); rafraichir(); }
+      else { btn.disabled=false; btn.textContent='Publier'; alert((res.j&&(res.j.erreur||res.j.message))||'\u00c9chec'); }
+    }).catch(function(){ btn.disabled=false; btn.textContent='Publier'; });
+  }
+  function rafraichir(){
+    var c=lireCode()||code; if(!c)return;
+    rpc('oc_videos_liste',{p_code:c}).then(function(res){ if(res.ok){ dessiner(res.j||[]); chargerAvalider(idsPublies(res.j||[])); } });
   }
 })();
 </script>

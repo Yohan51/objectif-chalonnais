@@ -203,14 +203,9 @@
     </div>
   </section>
 
-  <section id="selection-bloc" hidden>
-    <div class="section-titre"><h2>🎬 Notre sélection</h2></div>
-    <div class="videos" id="selection"></div>
-  </section>
-
-  <div class="section-titre"><h2>À revoir</h2></div>
+  <div class="section-titre"><h2>Nos vidéos</h2></div>
   <div class="videos" id="videos"></div>
-  <p class="note-yt">Les vidéos se mettent à jour automatiquement depuis notre chaîne YouTube.</p>
+  <p class="note-yt">Vidéos choisies par la rédaction.</p>
 </main>
 
 <footer class="oc-pied">
@@ -231,21 +226,11 @@
   const PLEIN_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
   let lecture = null;
 
-  function jour(iso){
-    const d = new Date(iso), j = Math.floor((Date.now() - d) / 864e5);
-    if(j < 1 && new Date().toDateString() === d.toDateString()) return "aujourd'hui";
-    if(j < 2) return 'hier';
-    if(j < 7) return `il y a ${j} jours`;
-    return d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
-  }
-  function quand(v){ return v.date ? ('Publiée ' + (/^(aujourd|hier|il y a)/.test(jour(v.date)) ? jour(v.date) : 'le ' + jour(v.date))) : (v.source ? 'Source : ' + v.source : ''); }
-
-  // ---------- Résolution d'un lien vidéo en lecteur (toutes sources) ----------
   function videoEmbed(url){
     url = (url || '').trim(); if(!url) return null;
     let m;
     if(m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/))
-      return { type:'iframe', src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0`, source:'YouTube', watch:`https://www.youtube.com/watch?v=${m[1]}` };
+      return { type:'iframe', src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0`, source:'YouTube', watch:`https://www.youtube.com/watch?v=${m[1]}`, yt:m[1] };
     if(m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))
       return { type:'iframe', src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`, source:'Vimeo', watch:url };
     if(/fb\.watch\//.test(url) || /facebook\.com\/.+(videos|watch|reel|\/v\/)/.test(url))
@@ -292,13 +277,12 @@
 
   function infos(v){
     $('titre-lecture').textContent = v.titre || 'Vidéo';
-    $('meta-lecture').textContent = quand(v);
+    $('meta-lecture').textContent = v.source ? ('Source : ' + v.source) : '';
     $('actions-lecture').innerHTML = v.watch ? `<a class="btn" href="${esc(v.watch)}" target="_blank" rel="noopener">Ouvrir ↗</a>` : '';
     $('sous-ecran').hidden = false;
   }
   function facade(v){
     viderEcran(); montrerPlein(false);
-    $('ecran').classList.toggle('portrait', !!v.court);
     const f = document.createElement('button');
     f.type = 'button'; f.className = 'facade';
     if(v.heroThumb){ f.classList.add('avec-image'); f.style.backgroundImage = `url("${v.heroThumb}")`; }
@@ -313,7 +297,6 @@
     if(v.play && v.play.type === 'link'){ lecture = v; ouvrirExterne(); return; }
     viderEcran();
     montrerPlein(!!(v.play && v.play.type === 'iframe'));
-    $('ecran').classList.toggle('portrait', !!v.court);
     $('ecran').append(lecteurNode(v.play, v.titre));
     lecture = v;
     infos(v); marquer(v.key);
@@ -324,9 +307,9 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'video'; b.dataset.key = v.key;
     const vign = v.thumb
-      ? `<span class="vignette"><img src="${esc(v.thumb)}" alt="" loading="lazy" decoding="async">${v.court ? '<span class="tag-court">Short</span>' : ''}</span>`
+      ? `<span class="vignette"><img src="${esc(v.thumb)}" alt="" loading="lazy" decoding="async"></span>`
       : `<span class="vignette vignette-sel"><span class="src-badge">${esc(v.source || 'Vidéo')}</span></span>`;
-    b.innerHTML = `${vign}<h3>${esc(v.titre)}</h3><span class="quand">${esc(v.date ? jour(v.date) : (v.source || ''))}</span>`;
+    b.innerHTML = `${vign}<h3>${esc(v.titre)}</h3><span class="quand">${esc(v.source || '')}</span>`;
     b.onclick = ()=> jouer(v);
     return b;
   }
@@ -335,17 +318,11 @@
     items.forEach(v=> zone.append(carte(v)));
   }
 
-  function normYT(row){
-    return {
-      kind:'yt', key:'yt-'+row.id, titre:row.titre || 'Vidéo', date:row.date, court:!!row.court,
-      thumb:`https://i.ytimg.com/vi/${row.id}/mqdefault.jpg`,
-      heroThumb:`https://i.ytimg.com/vi/${row.id}/hqdefault.jpg`,
-      watch:`https://www.youtube.com/watch?v=${row.id}`,
-      play:{ type:'iframe', src:`https://www.youtube-nocookie.com/embed/${row.id}?autoplay=1&playsinline=1&rel=0` }
-    };
+  function thumbs(e){
+    if(e && e.yt) return { small:`https://i.ytimg.com/vi/${e.yt}/mqdefault.jpg`, big:`https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg` };
+    return { small:null, big:null };
   }
-
-  async function chargerSelection(){
+  async function chargerVideos(){
     const cfg = window.OC_CONFIG || {}, BASE = (cfg.supabaseUrl||'').replace(/\/+$/,''), CLE = cfg.supabaseCle||'';
     if(!BASE || !CLE) return [];
     const H = { apikey: CLE, 'Content-Type':'application/json' }; if(CLE.indexOf('eyJ')===0) H.Authorization = 'Bearer ' + CLE;
@@ -355,39 +332,25 @@
       const rows = await r.json();
       return (rows||[]).map(row=>{
         const e = videoEmbed(row.url); if(!e) return null;
-        return { kind:'sel', key:'sel-'+row.id, titre:row.titre || 'Vidéo', source:e.source, play:e, watch:e.watch, thumb:null, heroThumb:null };
+        const t = thumbs(e);
+        return { key:'v-'+row.id, titre:row.titre || 'Vidéo', source:e.source, play:e, watch:e.watch, thumb:t.small, heroThumb:t.big };
       }).filter(Boolean);
     }catch(e){ return []; }
   }
 
   async function init(){
-    const [ytRows, selection] = await Promise.all([
-      fetch('data/videos.json', { cache:'no-cache' }).then(r=> r.ok ? r.json() : { videos:[] }).then(j=> j.videos || []).catch(()=> []),
-      chargerSelection()
-    ]);
-    const youtube = ytRows.map(normYT);
-
-    const m = location.hash.match(/^#v=([A-Za-z0-9_-]{11})$/);
-    if(m){
-      const v = youtube.find(x=> x.key === 'yt-'+m[1]) || normYT({ id:m[1], titre:'Vidéo' });
-      jouer(v);
-    }else if(selection.length){
-      facade(selection[0]);
-    }else if(youtube.length){
-      facade(youtube[0]);
-    }else{
+    const videos = await chargerVideos();
+    if(!videos.length){
       viderEcran();
       const e = document.createElement('div'); e.className = 'ecran-vide';
-      e.innerHTML = `<div class="gros">Nos vidéos arrivent</div><p>Retrouvez-les sur <a style="color:#9FD8F5" href="https://www.youtube.com/@lobjectifchalonnais/videos" target="_blank" rel="noopener">notre chaîne YouTube</a>.</p>`;
+      e.innerHTML = `<div class="gros">Nos vidéos arrivent</div><p>La rédaction prépare sa sélection. Revenez bientôt !</p>`;
       $('ecran').append(e);
+      $('videos').innerHTML = '';
+      return;
     }
-
-    if(selection.length){ remplir('selection', selection); $('selection-bloc').hidden = false; }
-
-    const replays = selection.length ? youtube.slice(0, 12) : youtube.slice(1, 13);
-    remplir('videos', replays);
+    facade(videos[0]);
+    remplir('videos', videos.slice(1));
   }
-
   { const b = $('btn-plein'); if(b) b.onclick = pleinEcran; }
   init();
 })();
