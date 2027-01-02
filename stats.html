@@ -154,6 +154,12 @@
       <table id="tab-pages"><thead><tr><th>Page</th><th class="n">Pages vues</th></tr></thead><tbody></tbody></table>
     </section>
 
+    <section class="carte">
+      <h2>Articles les plus lus</h2>
+      <p class="hint">Nombre de lectures par article (une par appareil), depuis la mise en service.</p>
+      <table id="tab-articles"><thead><tr><th>Article</th><th class="n">Vues</th></tr></thead><tbody></tbody></table>
+    </section>
+
     <p class="note">Mesure anonyme : ni cookie, ni adresse IP conservée. Les robots et les appareils de l'équipe connectés avec le code ne sont pas comptés. Les chiffres peuvent sous-estimer légèrement la réalité (bloqueurs de publicité, navigation hors ligne).</p>
   </main>
 </div>
@@ -177,7 +183,23 @@
     donnees = r;
     $('vue-login').hidden = true; $('vue-stats').hidden = false;
     rendre();
+    chargerArticles(c);
   }
+
+  async function chargerArticles(c){
+    const tb = document.querySelector('#tab-articles tbody'); if(!tb) return;
+    function echapArt(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]; }); }
+    let lignes = null;
+    try{ lignes = await A.rpc('oc_actu_palmares', { p_code: c }); }catch(e){ lignes = null; }
+    if(!Array.isArray(lignes) || !lignes.length){
+      tb.innerHTML = '<tr><td colspan="2" class="hint">Aucune vue enregistrée pour le moment.</td></tr>';
+      return;
+    }
+    tb.innerHTML = lignes.map(function(a){
+      return '<tr><td>' + echapArt(a.titre || a.slug) + '</td><td class="n">' + fmt(a.vues || 0) + '</td></tr>';
+    }).join('');
+  }
+
   $('vue-login').addEventListener('submit', async (e)=>{
     e.preventDefault();
     const c = $('l-code').value; if(!c) return;
