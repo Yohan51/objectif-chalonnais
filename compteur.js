@@ -67,4 +67,17 @@
     });
     io.observe(el);
   }).catch(()=>{});
+  // ---------- Visites du jour (accueil) ----------
+  const elJour = document.getElementById('compteur-jour');
+  if(elJour){
+    rpc('oc_compteur_jour').then(function(r){ return r.ok ? r.json() : null; }).then(function(n){
+      if(n == null) return;
+      var nbJ = elJour.querySelector('[data-nb-jour]');
+      if(nbJ) nbJ.textContent = Number(n).toLocaleString('fr-FR');
+      var mot = elJour.querySelector('[data-mot-jour]');
+      if(mot) mot.textContent = Number(n) > 1 ? 'visites' : 'visite';
+      elJour.hidden = false;
+    }).catch(function(){});
+  }
+
 })();
