@@ -131,7 +131,7 @@
       <div class="tuile"><div class="l">Aujourd'hui</div><div class="v" id="t-jour">–</div><div class="s">visites</div></div>
       <div class="tuile"><div class="l">7 derniers jours</div><div class="v" id="t-7">–</div><div class="s" id="t-7-evol">visites</div></div>
       <div class="tuile"><div class="l">30 derniers jours</div><div class="v" id="t-30">–</div><div class="s">visites</div></div>
-      <div class="tuile"><div class="l">Depuis le début</div><div class="v" id="t-total">–</div><div class="s" id="t-vues">visites</div></div>
+      <div class="tuile"><div class="l">Depuis le début</div><div class="v" id="t-total">–</div><div class="s" id="t-vues">visites</div></div><div class="tuile"><div class="l">Installations</div><div class="v" id="t-install">–</div><div class="s">appli sur l’écran d’accueil</div></div>
     </div>
 
     <section class="carte">
@@ -285,6 +285,17 @@
     });
     g.addEventListener('mouseleave', ()=>{ bulle.hidden = true; g.querySelectorAll('.barre.actif').forEach(b=> b.classList.remove('actif')); });
   }
+})();
+</script>
+<script>
+(function(){
+  var cfg=window.OC_CONFIG||{}, B=(cfg.supabaseUrl||'').replace(/\/+$/,''), C=cfg.supabaseCle||'';
+  if(!B||!C) return;
+  var H={apikey:C,'Content-Type':'application/json'}; if(C.indexOf('eyJ')===0)H.Authorization='Bearer '+C;
+  fetch(B+'/rest/v1/rpc/oc_installations_total',{method:'POST',headers:H,body:'{}'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(n){ var el=document.getElementById('t-install'); if(el&&n!=null) el.textContent=Number(n).toLocaleString('fr-FR'); })
+    .catch(function(){});
 })();
 </script>
 </body>
