@@ -178,8 +178,12 @@
   /* encart partenaires, glissé dans la liste */
   .card-partenaire{
     display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px;
-    background:var(--or-bg);border:1px dashed var(--or);border-radius:var(--radius);color:var(--encre);
+    background:var(--surface);
+    background:color-mix(in srgb, var(--or) 12%, var(--surface));
+    border:1px dashed var(--or);border-radius:var(--radius);color:var(--encre);
   }
+  .card-partenaire h3{ color:var(--or); margin:0; }
+  .card-partenaire a{ color:var(--encre); font-weight:600; text-decoration-color:var(--or); text-underline-offset:2px; }
   .card-partenaire h3{font-family:var(--font-display);font-size:21px;font-weight:800;margin:0;text-wrap:balance;}
   .card-partenaire p{margin:0;font-size:14.5px;color:var(--encre-soft);}
   .card-partenaire a{font-weight:800;}
